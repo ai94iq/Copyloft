@@ -158,7 +158,7 @@ A second launch never starts a second copy: `Copyloft.exe --toggle` (`copyloft -
 | `packaging/linux` | Desktop entry, icon and RPM spec for the Linux packages |
 | `packaging/macos` | The app bundle's Info.plist |
 
-Details: [docs/architecture.md](docs/architecture.md), the storage in [docs/database.md](docs/database.md), the visual rules in [DESIGN.md](DESIGN.md) and the product brief in [PRODUCT.md](PRODUCT.md).
+Details: [docs/architecture.md](docs/architecture.md), the storage in [docs/database.md](docs/database.md) and the visual rules in [DESIGN.md](DESIGN.md).
 
 ## Data locations
 
