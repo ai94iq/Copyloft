@@ -1,17 +1,18 @@
-<Project Sdk="WixToolset.Sdk/6.0.2">
+<Project Sdk="WixToolset.Sdk/7.0.1">
   <PropertyGroup>
     <OutputName>Copyloft-Setup-$(Version)</OutputName>
     <InstallerPlatform>x64</InstallerPlatform>
     <Cultures>en-US</Cultures>
     <PublishDir>$(MSBuildThisFileDirectory)..\artifacts\publish\win-x64</PublishDir>
     <DefineConstants>Version=$(Version);PublishDir=$(PublishDir)</DefineConstants>
+    <AcceptEula>wix7</AcceptEula>
     <!-- The harvested publish payload contains files without a usable language resource, which is
          exactly what the WiX docs warn ICE validation flags for Files-based components. -->
     <SuppressIces>ICE03;ICE60</SuppressIces>
-    <!-- WiX packages are versioned here, not through CPM; keep both on the same 6.x version -->
+    <!-- WiX packages are versioned here, not through CPM; keep both on the same 7.x version -->
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="7.0.1" />
   </ItemGroup>
 </Project>

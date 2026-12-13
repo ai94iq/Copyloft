@@ -164,7 +164,7 @@ A second launch never starts a second copy: `Copyloft.exe --toggle` (`copyloft -
 | `src/Copyloft.Core` | Domain models, interfaces, pure logic (no UI, no SQL) |
 | `src/Copyloft.Data` | SQLite + Dapper repositories and numbered SQL migrations |
 | `tests/*` | xUnit v3 tests per project |
-| `installer` | WiX v6 MSI |
+| `installer` | WiX v7 MSI |
 | `packaging/linux` | Desktop entry, icon and RPM spec for the Linux packages |
 | `packaging/macos` | The app bundle's Info.plist |
 
