@@ -128,4 +128,20 @@ public sealed class WindowSurfaceTests
 
         Assert.Equal(opacity, WindowSurface.SurfaceOpacity(actual));
     }
+
+    [Fact]
+    public void Over_lays_a_translucent_card_over_the_canvas_as_an_opaque_color()
+    {
+        var color = WindowSurface.Over(Color.Parse("#0DFFFFFF"), Color.Parse("#202020"));
+
+        Assert.Equal(Color.Parse("#2B2B2B"), color);
+    }
+
+    [Fact]
+    public void Over_keeps_an_opaque_color_unchanged()
+    {
+        var color = WindowSurface.Over(Color.Parse("#FF336699"), Colors.Black);
+
+        Assert.Equal(Color.Parse("#336699"), color);
+    }
 }

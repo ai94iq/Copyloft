@@ -82,8 +82,26 @@ internal static class WindowSurface
 
         // Follows the surface resource, so a theme change repaints with the new color.
         Paints.Add(window, window.GetResourceObservable(surfaceKey).Subscribe(new AnonymousObserver<object?>(value =>
-            window.Background = value is ISolidColorBrush brush && opacity < 1
-                ? new SolidColorBrush(brush.Color, opacity)
-                : value as IBrush)));
+            window.Background = value switch
+            {
+                ISolidColorBrush brush when opacity < 1 => new SolidColorBrush(brush.Color, opacity),
+                ISolidColorBrush { Color.A: < 255 } brush => new SolidColorBrush(Over(brush.Color, Canvas(window))),
+                _ => value as IBrush,
+            })));
     }
+
+    // A translucent surface with no backdrop behind it shows whatever window sits underneath
+    // where the compositor honours alpha (X11 and XWayland), so it is laid over the canvas.
+    internal static Color Over(Color top, Color under)
+    {
+        var a = top.A / 255.0;
+        byte Mix(byte t, byte u) => (byte)Math.Round(t * a + u * (1 - a));
+        return Color.FromRgb(Mix(top.R, under.R), Mix(top.G, under.G), Mix(top.B, under.B));
+    }
+
+    private static Color Canvas(Window window) =>
+        window.TryFindResource("CopyloftCanvasBrush", window.ActualThemeVariant, out var canvas) &&
+        canvas is ISolidColorBrush { Color.A: 255 } brush
+            ? brush.Color
+            : Colors.Black;
 }
