@@ -3,7 +3,11 @@ using System.Text.Json;
 
 namespace Copyloft.Presentation.Services;
 
-// Reads the newest release tag from the public GitHub releases API.
+/// <summary>
+/// Reads the newest release tag from the public GitHub releases API. This is Copyloft's only
+/// network request: it runs when the Settings page opens and when the user clicks Check for
+/// updates, sends only a GET with the "Copyloft" User-Agent, and never sends clipboard data.
+/// </summary>
 public sealed class UpdateChecker : IUpdateChecker
 {
     private const string LatestReleaseApi = "https://api.github.com/repos/ai94iq/Copyloft/releases/latest";

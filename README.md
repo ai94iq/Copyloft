@@ -93,7 +93,7 @@ Copyloft stores the text and images you copy in a clipboard history on your comp
 
 - The history, settings, backups and logs stay on this computer (see [Data locations](#data-locations)); Copyloft has no account, telemetry or analytics and never uploads clips.
 - The history database is SQLCipher-encrypted with a key protected for your user account.
-- The only network request is the release check: once per run Copyloft asks the GitHub API for the latest Copyloft release. It sends no clipboard data.
+- The only network request is the release check: when Settings opens, or when you click Check for updates, Copyloft asks the GitHub API for the latest Copyloft release ([UpdateChecker.cs](src/Copyloft.Presentation/Services/UpdateChecker.cs)). It sends no clipboard data.
 - You control what is kept: delete clips, clear the history, set retention, cap the history size, or clear unpinned history at sign-out or shutdown. Uninstalling keeps the data folder; delete it to remove everything.
 
 ## Performance
