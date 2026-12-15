@@ -73,7 +73,7 @@ $before = Get-FileVersions $Previous
 $after = Get-FileVersions $Current
 $drops = @($after.Keys | Where-Object { $before.ContainsKey($_) -and $after[$_] -lt $before[$_] } | Sort-Object)
 foreach ($file in $drops) {
-    Write-Output "$file $($before[$file]) -> $($after[$file])"
+    Write-Output "$($file -replace '\p{Cc}', '?') $($before[$file]) -> $($after[$file])"
 }
 if ($drops.Count -gt 0) {
     Write-Error "$($drops.Count) file(s) have a lower version than in $Previous; an upgrade would leave them missing."

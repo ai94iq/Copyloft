@@ -48,15 +48,20 @@ jobs:
         run: |
           $releases = gh release list --exclude-drafts --json tagName | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { throw "Could not list the releases" }
-          $previous = @($releases | Where-Object tagName -ne $env:GITHUB_REF_NAME)[0].tagName
+          $current = [version]$env:GITHUB_REF_NAME.TrimStart('v')
+          $previous = @($releases |
+            Where-Object { $_.tagName -match '^v\d+\.\d+\.\d+$' -and [version]$_.tagName.TrimStart('v') -lt $current } |
+            Sort-Object { [version]$_.tagName.TrimStart('v') } -Descending)[0].tagName
           if (-not $previous) {
             Write-Output "No earlier release to compare with."
             exit 0
           }
           gh release download $previous --pattern '*.msi' --dir previous-msi
           if ($LASTEXITCODE -ne 0) { throw "Could not download the $previous MSI" }
-          $msi = (Get-ChildItem artifacts\installer\*.msi -Recurse).FullName
-          .\installer\Compare-FileVersions.ps1 -Previous (Get-ChildItem previous-msi\*.msi).FullName -Current $msi
+          $msi = @(Get-ChildItem artifacts\installer\*.msi -Recurse)
+          $old = @(Get-ChildItem previous-msi\*.msi)
+          if ($msi.Count -ne 1 -or $old.Count -ne 1) { throw "Expected one MSI on each side, found $($msi.Count) and $($old.Count)" }
+          .\installer\Compare-FileVersions.ps1 -Previous $old[0].FullName -Current $msi[0].FullName
 
       - name: Create the draft release
         shell: pwsh
