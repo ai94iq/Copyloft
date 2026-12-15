@@ -57,6 +57,7 @@
   <data name="Flyout_PasteHint" xml:space="preserve"><value>تم النسخ، اضغط Ctrl+V للصق</value></data>
   <data name="Flyout_PasteHintMac" xml:space="preserve"><value>تم النسخ، اضغط Cmd+V للصق</value></data>
   <data name="Welcome_Accessibility" xml:space="preserve"><value>ليلصق Copyloft المقطع الذي تختاره نيابةً عنك، يحتاج إلى إذن تسهيلات الاستخدام؛ يطلبه macOS في المرة الأولى. بدونه يُنسخ المقطع وتضغط Cmd+V بنفسك.</value></data>
+  <data name="Settings_CategoryAction" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Settings_HotkeyWayland" xml:space="preserve"><value>في Wayland لا تصل المفاتيح المضغوطة في التطبيقات الأخرى إلى Copyloft. اربط اختصارًا في إعدادات النظام بالأمر: copyloft --toggle</value></data>
   <data name="History_Count_few" xml:space="preserve"><value>{0} عناصر</value></data>
   <data name="History_Count_many" xml:space="preserve"><value>{0} عنصرًا</value></data>

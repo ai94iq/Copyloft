@@ -17,4 +17,18 @@ public sealed class CategoryRow(long id, string name, bool isLocked, bool isUnlo
 
     // Locked but unlocked for this session: hide it again at once.
     public bool ShowLockNow { get; } = isLocked && isUnlocked;
+
+    public string LockName => ActionName("Settings_LockCategory");
+
+    public string UnlockName => ActionName("Settings_UnlockCategory");
+
+    public string LockNowName => ActionName("Settings_LockNow");
+
+    public string RenameName => ActionName("Settings_RenameCategory");
+
+    public string DeleteName => ActionName("Common_Delete");
+
+    /// <summary>A button's spoken name with its category, so repeated buttons are told apart.</summary>
+    private string ActionName(string actionKey) =>
+        Tr.Format("Settings_CategoryAction", Tr.Get(actionKey).TrimEnd('\u2026'), Name);
 }

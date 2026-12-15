@@ -366,15 +366,15 @@
                     <Border Classes="divider" />
                     <controls:SettingsCard Header="{Binding Name}">
                       <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button Classes="lock" Content="{l:Tr Key=Settings_LockCategory}"
+                        <Button Classes="lock" AutomationProperties.Name="{Binding LockName}" Content="{l:Tr Key=Settings_LockCategory}"
                                 IsVisible="{Binding ShowLock}" Click="OnCategoryActionClick" />
-                        <Button Classes="unlock" Content="{l:Tr Key=Settings_UnlockCategory}"
+                        <Button Classes="unlock" AutomationProperties.Name="{Binding UnlockName}" Content="{l:Tr Key=Settings_UnlockCategory}"
                                 IsVisible="{Binding ShowUnlock}" Click="OnCategoryActionClick" />
-                        <Button Classes="locknow" Content="{l:Tr Key=Settings_LockNow}"
+                        <Button Classes="locknow" AutomationProperties.Name="{Binding LockNowName}" Content="{l:Tr Key=Settings_LockNow}"
                                 IsVisible="{Binding ShowLockNow}" Click="OnCategoryActionClick" />
-                        <Button Classes="rename" Content="{l:Tr Key=Settings_RenameCategory}"
+                        <Button Classes="rename" AutomationProperties.Name="{Binding RenameName}" Content="{l:Tr Key=Settings_RenameCategory}"
                                 Click="OnCategoryActionClick" />
-                        <Button Classes="delete" Content="{l:Tr Key=Common_Delete}"
+                        <Button Classes="delete" AutomationProperties.Name="{Binding DeleteName}" Content="{l:Tr Key=Common_Delete}"
                                 Click="OnCategoryActionClick" />
                       </StackPanel>
                     </controls:SettingsCard>

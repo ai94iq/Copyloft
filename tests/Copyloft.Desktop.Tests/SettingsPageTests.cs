@@ -169,6 +169,24 @@ public sealed class SettingsPageTests
         Assert.False(kit.Page.FindControl<Control>("CategoriesEmpty")!.IsVisible);
     });
 
+    [Theory]
+    [InlineData("lock", "Lock (Work)")]
+    [InlineData("rename", "Rename (Work)")]
+    [InlineData("delete", "Delete (Work)")]
+    public Task Category_buttons_name_their_category(string kind, string expected) => Ui.Run(async () =>
+    {
+        var kit = new SettingsKit();
+        kit.StoredCategories.Add(new Category(1, "Work"));
+        Host(kit.Page);
+        await kit.Page.LoadAsync();
+        Dispatcher.UIThread.RunJobs();
+
+        var button = kit.Page.FindControl<ItemsControl>("CategoryList")!.GetVisualDescendants()
+            .OfType<Button>().Single(b => b.Classes.Contains(kind));
+
+        Assert.Equal(expected, Avalonia.Automation.AutomationProperties.GetName(button));
+    });
+
     // Seen on Windows: Set password, Remove, Check for updates, Export and the category actions
     // were taller than their rows with the label off center; Export stood taller than its combo.
     [Fact]

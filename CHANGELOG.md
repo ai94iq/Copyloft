@@ -27,6 +27,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Screen readers announce the undo bar, the Copied notice, export and update status, the hotkey warning and dialog errors.
 - The flyout search placeholder no longer fades to an unreadable gray while typing focus is in it, and password boxes show a label above them.
 - The keyboard row in the flyout and History has an accent edge on its leading side, so it stands apart from the row under the pointer.
+- Screen readers hear which category each Lock, Unlock, Rename and Delete button acts on.
 
 ## [0.5.1] - 2026-12-15
 

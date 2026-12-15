@@ -57,6 +57,7 @@
   <data name="Flyout_PasteHint" xml:space="preserve"><value>Copied, press Ctrl+V to paste</value></data>
   <data name="Flyout_PasteHintMac" xml:space="preserve"><value>Copied, press Cmd+V to paste</value></data>
   <data name="Welcome_Accessibility" xml:space="preserve"><value>To paste a picked clip for you, Copyloft needs the Accessibility permission; macOS asks the first time. Without it, picks are copied and you press Cmd+V.</value></data>
+  <data name="Settings_CategoryAction" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Settings_HotkeyWayland" xml:space="preserve"><value>On Wayland, keys pressed in other apps do not reach Copyloft. Bind a shortcut in your system settings to the command: copyloft --toggle</value></data>
   <data name="History_Count_few" xml:space="preserve"><value>{0} clips</value></data>
   <data name="History_Count_many" xml:space="preserve"><value>{0} clips</value></data>
