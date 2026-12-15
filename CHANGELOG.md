@@ -25,6 +25,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Settings rows no longer break their headers mid-word in a narrow window: the control moves under the header, and the accent swatches and hotkey suggestions wrap.
 - Tab no longer leaves an open dialog for the page under it, and closing a dialog returns focus to the control that opened it.
 - Screen readers announce the undo bar, the Copied notice, export and update status, the hotkey warning and dialog errors.
+- The flyout search placeholder no longer fades to an unreadable gray while typing focus is in it, and password boxes show a label above them.
 
 ## [0.5.1] - 2026-12-15
 

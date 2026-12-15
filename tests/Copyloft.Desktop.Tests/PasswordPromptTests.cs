@@ -119,4 +119,19 @@ public sealed class PasswordPromptTests
 
         Assert.Null(await result.WaitAsync(TimeSpan.FromSeconds(5)));
     });
+
+    [Fact]
+    public Task Password_boxes_have_visible_labels() => Ui.Run(() =>
+    {
+        var window = DialogDriver.Window();
+        _ = PasswordPrompt.VerifyAsync(window, Verify);
+        var dialog = DialogDriver.Open(window);
+
+        var box = DialogDriver.Boxes(dialog)[0];
+        var label = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(dialog).OfType<Label>().Single();
+
+        Assert.Same(box, label.Target);
+        Assert.Equal(box.PlaceholderText, label.Content);
+        Assert.True(box.IsFocused);
+    });
 }

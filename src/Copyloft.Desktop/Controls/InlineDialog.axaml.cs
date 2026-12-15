@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 using Avalonia.Threading;
 
 namespace Copyloft.Desktop.Controls;
@@ -69,7 +70,7 @@ public sealed partial class InlineDialog : UserControl
         {
             var first = IsDestructive
                 ? CancelButton
-                : ContentHost.Children.OfType<InputElement>().FirstOrDefault(c => c.Focusable) ?? PrimaryButton;
+                : ContentHost.GetLogicalDescendants().OfType<InputElement>().FirstOrDefault(c => c.Focusable) ?? PrimaryButton;
             first.Focus();
         });
         return _result.Task;

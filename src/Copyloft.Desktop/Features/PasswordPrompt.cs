@@ -13,7 +13,7 @@ internal static class PasswordPrompt
     public static Task<bool> VerifyAsync(Visual anchor, Func<string, bool> verify, Func<TimeSpan>? retryAfter = null)
     {
         var box = PasswordBox("Password_Current");
-        var dialog = new InlineDialog(Tr.Get("Password_VerifyTitle"), Tr.Get("Common_Ok"), box);
+        var dialog = new InlineDialog(Tr.Get("Password_VerifyTitle"), Tr.Get("Common_Ok"), Labeled(box));
         dialog.Accept = () => Task.FromResult(CheckPassword(dialog, verify, Text(box), retryAfter));
         return dialog.ShowAsync(anchor);
     }
@@ -23,7 +23,7 @@ internal static class PasswordPrompt
     {
         var password = PasswordBox("Password_New");
         var confirm = PasswordBox("Password_Confirm");
-        var dialog = new InlineDialog(Tr.Get("Password_SetTitle"), Tr.Get("Common_Save"), password, confirm);
+        var dialog = new InlineDialog(Tr.Get("Password_SetTitle"), Tr.Get("Common_Save"), Labeled(password), Labeled(confirm));
         dialog.Accept = () => Task.FromResult(TryCreate(dialog, Text(password), Text(confirm)));
         return await dialog.ShowAsync(anchor) ? Text(password) : null;
     }
@@ -34,7 +34,7 @@ internal static class PasswordPrompt
         var current = PasswordBox("Password_Current");
         var password = PasswordBox("Password_New");
         var confirm = PasswordBox("Password_Confirm");
-        var dialog = new InlineDialog(Tr.Get("Password_ChangeTitle"), Tr.Get("Common_Save"), current, password, confirm);
+        var dialog = new InlineDialog(Tr.Get("Password_ChangeTitle"), Tr.Get("Common_Save"), Labeled(current), Labeled(password), Labeled(confirm));
         dialog.Accept = () => Task.FromResult(
             CheckPassword(dialog, verify, Text(current), retryAfter) && TryCreate(dialog, Text(password), Text(confirm)));
         return await dialog.ShowAsync(anchor) ? Text(password) : null;
@@ -45,7 +45,7 @@ internal static class PasswordPrompt
     {
         var warning = new TextBlock { Text = Tr.Get("Password_RemoveWarning"), TextWrapping = Avalonia.Media.TextWrapping.Wrap };
         var current = PasswordBox("Password_Current");
-        var dialog = new InlineDialog(Tr.Get("Password_RemoveTitle"), Tr.Get("Common_Remove"), warning, current);
+        var dialog = new InlineDialog(Tr.Get("Password_RemoveTitle"), Tr.Get("Common_Remove"), warning, Labeled(current));
         dialog.Accept = () => Task.FromResult(CheckPassword(dialog, verify, Text(current), retryAfter));
         return dialog.ShowAsync(anchor);
     }
@@ -74,6 +74,13 @@ internal static class PasswordPrompt
     }
 
     private static string Text(TextBox box) => box.Text ?? string.Empty;
+
+    /// <summary>The box under a visible label, so filled boxes still say which is which.</summary>
+    private static StackPanel Labeled(TextBox box) => new()
+    {
+        Spacing = 4,
+        Children = { new Label { Content = box.PlaceholderText, Target = box, Padding = default }, box },
+    };
 
     private static TextBox PasswordBox(string placeholderKey) => new()
     {
