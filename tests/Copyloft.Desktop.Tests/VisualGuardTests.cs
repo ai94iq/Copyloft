@@ -82,7 +82,7 @@ public sealed class VisualGuardTests
         Avalonia.Point Center(Avalonia.Visual v) => v.TranslatePoint(new Avalonia.Point(v.Bounds.Width / 2, v.Bounds.Height / 2), selected)!.Value;
         Assert.Equal(Center(fill), Center(ring));
         Assert.True((ring.Bounds.Width - 2 * ring.StrokeThickness - fill.Bounds.Width) / 2 >= 4, "ring clears the color by 4 px");
-        Assert.Equal(8, selected.FindAncestorOfType<StackPanel>()!.Spacing);
+        Assert.Equal(8, selected.FindAncestorOfType<WrapPanel>()!.ItemSpacing);
     });
 
     // Main's type ramp: page titles 28 semibold (Title), group titles 14 semibold (BodyStrong).
