@@ -9,7 +9,7 @@
            UpgradeCode="92889A21-5376-451A-9E19-FCCC712A4539"
            Scope="perMachine">
 
-    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="!(loc.DowngradeError)" />
+    <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <Icon Id="Copyloft.exe" SourceFile="..\src\Copyloft.Desktop\Assets\app.ico" />
@@ -46,17 +46,21 @@
       </Files>
       <Component Id="AppExe">
         <File Id="AppExeFile" Source="$(var.PublishDir)\Copyloft.exe" KeyPath="yes" />
-        <!-- Advertised shortcuts in the exe's component: per-machine safe and ICE-clean. -->
+      </Component>
+      <Component Id="AppShortcuts">
         <Shortcut Id="AppShortcut"
-                  Advertise="yes"
                   Directory="ProgramMenuFolder"
                   Name="!(loc.ProductName)"
+                  Target="[INSTALLFOLDER]Copyloft.exe"
+                  WorkingDirectory="INSTALLFOLDER"
                   Icon="Copyloft.exe" />
         <Shortcut Id="DesktopShortcutShortcut"
-                  Advertise="yes"
                   Directory="DesktopFolder"
                   Name="!(loc.ProductName)"
+                  Target="[INSTALLFOLDER]Copyloft.exe"
+                  WorkingDirectory="INSTALLFOLDER"
                   Icon="Copyloft.exe" />
+        <RegistryValue Root="HKCU" Key="Software\Copyloft\Installer" Name="Shortcuts" Type="integer" Value="1" KeyPath="yes" />
       </Component>
     </ComponentGroup>
 

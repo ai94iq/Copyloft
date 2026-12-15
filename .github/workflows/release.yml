@@ -41,24 +41,121 @@ jobs:
       - name: Package
         run: .\package.bat --no-pause
 
-      - name: Create or update the release
+      - name: Check file versions against the last release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $releases = gh release list --exclude-drafts --json tagName | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw "Could not list the releases" }
+          $previous = @($releases | Where-Object tagName -ne $env:GITHUB_REF_NAME)[0].tagName
+          if (-not $previous) {
+            Write-Output "No earlier release to compare with."
+            exit 0
+          }
+          gh release download $previous --pattern '*.msi' --dir previous-msi
+          if ($LASTEXITCODE -ne 0) { throw "Could not download the $previous MSI" }
+          $msi = (Get-ChildItem artifacts\installer\*.msi -Recurse).FullName
+          .\installer\Compare-FileVersions.ps1 -Previous (Get-ChildItem previous-msi\*.msi).FullName -Current $msi
+
+      - name: Create the draft release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $msi = (Get-ChildItem artifacts\installer\*.msi -Recurse).FullName
-          if (gh release view "$env:GITHUB_REF_NAME" 2>$null) {
+          $existing = gh release view "$env:GITHUB_REF_NAME" --json isDraft 2>$null | ConvertFrom-Json
+          if ($existing -and -not $existing.isDraft) {
+            throw "Release $env:GITHUB_REF_NAME is already published; ship a fix as a new version"
+          }
+          if ($existing) {
             gh release upload "$env:GITHUB_REF_NAME" $msi --clobber
           } else {
-            gh release create "$env:GITHUB_REF_NAME" $msi --title "$env:GITHUB_REF_NAME" --generate-notes
+            gh release create "$env:GITHUB_REF_NAME" $msi --draft --title "$env:GITHUB_REF_NAME" --generate-notes
           }
+          if ($LASTEXITCODE -ne 0) { throw "Could not attach the MSI to the draft release" }
 
-      - name: Refresh the winget manifests
+  # The Windows job creates the draft release; this one adds the Linux packages to it.
+  release-linux:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Cache NuGet packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Install packaging tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rpm
+
+      - name: Package
+        run: ./package.sh
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" artifacts/linux/*.tar.gz artifacts/linux/*.deb artifacts/linux/*.rpm --clobber
+
+  # The macOS app, unsigned by Apple (ad-hoc only), added to the same draft release.
+  release-macos:
+    needs: release
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Package
+        run: ./package-macos.sh
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" artifacts/macos/*.dmg --clobber
+
+  # Publishes the draft once every platform is attached; a published release is never changed.
+  publish:
+    needs: [release, release-linux, release-macos]
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$env:GITHUB_REF_NAME" --draft=false
+
+      - name: Refresh the winget manifests from the published MSI
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           [xml]$props = Get-Content -Raw Directory.Build.props
           $version = $props.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
-          $msi = (Get-ChildItem artifacts\installer\*.msi -Recurse | Select-Object -First 1).FullName
+          gh release download "$env:GITHUB_REF_NAME" --pattern '*.msi' --dir published-msi
+          if ($LASTEXITCODE -ne 0) { throw "Could not download the published MSI" }
+          $msi = (Get-ChildItem published-msi\*.msi).FullName
           $hash = (Get-FileHash $msi -Algorithm SHA256).Hash
 
           $installer = New-Object -ComObject WindowsInstaller.Installer
@@ -100,59 +197,3 @@ jobs:
           winget install --id Microsoft.WingetCreate -e --accept-source-agreements --accept-package-agreements
           $version = $env:GITHUB_REF_NAME.TrimStart('v')
           wingetcreate submit --prtitle "New version: ai94iq.Copyloft version $version" --token $env:WINGET_TOKEN packaging\winget
-
-  # The Windows job creates the release; this one adds the Linux packages to it.
-  release-linux:
-    needs: release
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up .NET
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
-        with:
-          global-json-file: global.json
-
-      - name: Cache NuGet packages
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props') }}
-          restore-keys: nuget-${{ runner.os }}-
-
-      - name: Install packaging tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq rpm
-
-      - name: Package
-        run: ./package.sh
-
-      - name: Upload to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" artifacts/linux/*.tar.gz artifacts/linux/*.deb artifacts/linux/*.rpm --clobber
-
-  # The macOS app, unsigned by Apple (ad-hoc only), added to the same release.
-  release-macos:
-    needs: release
-    runs-on: macos-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up .NET
-        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
-        with:
-          global-json-file: global.json
-
-      - name: Package
-        run: ./package-macos.sh
-
-      - name: Upload to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" artifacts/macos/*.dmg --clobber

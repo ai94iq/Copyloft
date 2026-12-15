@@ -16,6 +16,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Fixed
+- Installing a release over a local build of the same version no longer leaves files missing. The MSI now treats a same-version package as a separate product instead of an upgrade, and the release workflow fails when any bundled file has a lower version than in the previous release.
+- The Start menu and desktop shortcuts are plain shortcuts, so a damaged install no longer starts a repair that asks for the original MSI.
+
 ## [0.5.0] - 2026-10-16
 
 ### Changed
