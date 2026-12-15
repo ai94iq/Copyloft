@@ -234,7 +234,7 @@
         </Border>
 
         <!-- A chosen shortcut that could not be registered; the previous one keeps working. -->
-        <Border x:Name="HotkeyWarning" Margin="0,8,0,0" Padding="16,10" CornerRadius="8"
+        <Border x:Name="HotkeyWarning" AutomationProperties.LiveSetting="Assertive" Margin="0,8,0,0" Padding="16,10" CornerRadius="8"
                 Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
                 BorderBrush="{DynamicResource SystemControlErrorTextForegroundBrush}" BorderThickness="1"
                 IsVisible="{Binding HasHotkeyWarning}">
@@ -323,8 +323,8 @@
                         Click="OnExportClick" />
               </StackPanel>
             </controls:SettingsCard>
-            <TextBlock x:Name="ExportStatus" Classes="status success" Text="{Binding ExportStatus}" IsVisible="{Binding ShowExportStatus}" />
-            <TextBlock x:Name="ExportError" Classes="status error" Text="{Binding ExportStatus}" IsVisible="{Binding ShowExportError}" />
+            <TextBlock x:Name="ExportStatus" AutomationProperties.LiveSetting="Polite" Classes="status success" Text="{Binding ExportStatus}" IsVisible="{Binding ShowExportStatus}" />
+            <TextBlock x:Name="ExportError" AutomationProperties.LiveSetting="Assertive" Classes="status error" Text="{Binding ExportStatus}" IsVisible="{Binding ShowExportError}" />
           </StackPanel>
         </Border>
       </StackPanel>
@@ -396,8 +396,8 @@
                       Content="{l:Tr Key=Settings_CheckUpdatesButton}"
                       IsEnabled="{Binding CanCheckUpdates}" Click="OnCheckUpdatesClick" />
             </controls:SettingsCard>
-            <TextBlock x:Name="UpdateStatus" Classes="status" Text="{Binding UpdateStatus}" IsVisible="{Binding ShowUpdateStatus}" />
-            <TextBlock x:Name="UpdateError" Classes="status error" Text="{Binding UpdateStatus}" IsVisible="{Binding ShowUpdateError}" />
+            <TextBlock x:Name="UpdateStatus" AutomationProperties.LiveSetting="Polite" Classes="status" Text="{Binding UpdateStatus}" IsVisible="{Binding ShowUpdateStatus}" />
+            <TextBlock x:Name="UpdateError" AutomationProperties.LiveSetting="Assertive" Classes="status error" Text="{Binding UpdateStatus}" IsVisible="{Binding ShowUpdateError}" />
             <HyperlinkButton x:Name="DownloadLink" Margin="8,0,8,8"
                              Content="{l:Tr Key=Settings_Download}"
                              NavigateUri="https://github.com/ai94iq/Copyloft/releases/latest"

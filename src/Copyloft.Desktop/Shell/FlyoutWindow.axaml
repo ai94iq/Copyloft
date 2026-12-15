@@ -101,7 +101,7 @@
               BoxShadow="{DynamicResource CopyloftCardShadow}"
               IsVisible="{Binding HasPendingDelete}">
         <Grid ColumnDefinitions="*,Auto">
-          <TextBlock Text="{Binding PendingDeleteText}" VerticalAlignment="Center" />
+          <TextBlock x:Name="UndoText" AutomationProperties.LiveSetting="Polite" Text="{Binding PendingDeleteText}" VerticalAlignment="Center" />
           <Button Grid.Column="1" Content="{l:Tr Key=Common_Undo}" Height="28" Padding="12,4" FontSize="13"
                   Command="{Binding UndoDeleteCommand}" />
         </Grid>

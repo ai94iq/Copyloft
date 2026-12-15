@@ -24,6 +24,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Clip rows work from the keyboard: Delete removes the keyboard row (with undo), Ctrl+P pins it, Shift+F10 or the menu key opens its category menu, and a right-click menu offers the same actions. The flyout footer buttons take keyboard focus.
 - Settings rows no longer break their headers mid-word in a narrow window: the control moves under the header, and the accent swatches and hotkey suggestions wrap.
 - Tab no longer leaves an open dialog for the page under it, and closing a dialog returns focus to the control that opened it.
+- Screen readers announce the undo bar, the Copied notice, export and update status, the hotkey warning and dialog errors.
 
 ## [0.5.1] - 2026-12-15
 

@@ -14,7 +14,7 @@
         <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
         <StackPanel x:Name="ContentHost" Spacing="8">
         </StackPanel>
-        <TextBlock x:Name="ErrorText" TextWrapping="Wrap" IsVisible="False" Margin="0,-8,0,0"
+        <TextBlock x:Name="ErrorText" AutomationProperties.LiveSetting="Assertive" TextWrapping="Wrap" IsVisible="False" Margin="0,-8,0,0"
                    Foreground="{DynamicResource SystemControlErrorTextForegroundBrush}" />
         <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
           <Button x:Name="PrimaryButton" Classes="accent" MinWidth="80" />
