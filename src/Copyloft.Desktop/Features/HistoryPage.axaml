@@ -168,7 +168,7 @@
                    Foreground="{DynamicResource SystemControlForegroundBaseMediumHighBrush}"
                    IsVisible="{Binding ShowFooterText}" />
         <TextBlock x:Name="CopyNotice" AutomationProperties.LiveSetting="Polite" Text="{Binding CopyNotice}" VerticalAlignment="Center"
-                   Foreground="{DynamicResource SystemControlForegroundAccentBrush}"
+                   Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"
                    IsVisible="{Binding IsShowingCopyNotice}" />
       </Grid>
     </Border>

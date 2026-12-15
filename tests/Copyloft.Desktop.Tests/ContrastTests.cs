@@ -72,4 +72,22 @@ public sealed class ContrastTests
         Assert.True(ratio >= 3, $"{variant} edge {ratio:F2}:1");
         kit.Window.HideFlyout();
     });
+
+    [Theory]
+    [InlineData("Light", "#EFEFEF")]
+    [InlineData("Dark", "#2B2B2B")]
+    public Task The_copied_notice_reads_on_the_layer_with_any_accent(string variant, string layer) => Ui.Run(() =>
+    {
+        Application.Current!.RequestedThemeVariant = variant == "Light" ? ThemeVariant.Light : ThemeVariant.Dark;
+        var page = new Copyloft.Desktop.Features.HistoryPage(new ViewModelKit().ViewModel);
+        var window = new Window { Content = page, Width = 800, Height = 600 };
+        window.Show();
+        var notice = page.FindControl<TextBlock>("CopyNotice")!;
+        Application.Current.TryGetResource("SystemControlForegroundBaseHighBrush", window.ActualThemeVariant, out var baseHigh);
+
+        Assert.Same(baseHigh, notice.Foreground);
+        var ratio = Contrast.Ratio(Contrast.Of(notice.Foreground), Color.Parse(layer));
+        Assert.True(ratio >= 4.5, $"{variant} notice {ratio:F2}:1");
+        window.Close();
+    });
 }

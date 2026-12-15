@@ -29,6 +29,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - The keyboard row in the flyout and History has an accent edge on its leading side, so it stands apart from the row under the pointer.
 - Screen readers hear which category each Lock, Unlock, Rename and Delete button acts on.
 - The pin button says Pin or Unpin, matching what a press does.
+- The Copied notice in History reads clearly with every accent color.
 
 ## [0.5.1] - 2026-12-15
 
