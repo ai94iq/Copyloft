@@ -73,6 +73,8 @@ public sealed partial class InlineDialog : UserControl
         return _result.Task;
     }
 
+    public void Cancel() => Close(false);
+
     private void OnLayerResized(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property != BoundsProperty || _layer is null) return;

@@ -49,12 +49,12 @@ public sealed class FlyoutChromeTests
     public Task The_clear_confirm_covers_the_flyout_while_confirming() => Ui.Run(() =>
     {
         var kit = Open("alpha");
-        Assert.False(Find<Control>(kit, "ConfirmPanel").IsVisible);
+        Assert.Null(Copyloft.Desktop.Controls.InlineDialog.OpenIn(kit.Window));
 
         kit.ViewModel.RequestClearCommand.Execute(null);
         Dispatcher.UIThread.RunJobs();
 
-        Assert.True(Find<Control>(kit, "ConfirmPanel").IsVisible);
+        Assert.NotNull(Copyloft.Desktop.Controls.InlineDialog.OpenIn(kit.Window));
     });
 
     [Fact]

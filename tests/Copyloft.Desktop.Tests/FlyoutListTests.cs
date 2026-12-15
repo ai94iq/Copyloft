@@ -55,6 +55,51 @@ public sealed class FlyoutListTests
         Assert.True(kit.Window.IsOpen);
     });
 
+    [Fact]
+    public Task Enter_in_the_clear_confirm_cancels() => Ui.Run(() =>
+    {
+        var kit = OpenWith("first");
+        kit.ViewModel.RequestClearCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        Press(kit, Key.Enter);
+
+        _ = kit.Clipboard.DidNotReceiveWithAnyArgs().WriteText(default!);
+        _ = kit.Repository.DidNotReceiveWithAnyArgs().ClearUnpinnedAsync(default);
+        Assert.False(kit.ViewModel.IsConfirmingClear);
+        Assert.True(kit.Window.IsOpen);
+    });
+
+    [Fact]
+    public Task The_clear_confirm_clears_on_its_button() => Ui.Run(async () =>
+    {
+        var kit = OpenWith("first");
+        kit.ViewModel.RequestClearCommand.Execute(null);
+        var dialog = DialogDriver.Open(kit.Window);
+
+        DialogDriver.Click(dialog.FindControl<Button>("PrimaryButton")!);
+
+        await kit.Repository.Received().ClearUnpinnedAsync(Arg.Any<CancellationToken>());
+        Assert.Null(InlineDialog.OpenIn(kit.Window));
+    });
+
+    [Theory]
+    [InlineData(Key.Down, RawInputModifiers.None)]
+    [InlineData(Key.D1, RawInputModifiers.Control)]
+    public Task The_clear_confirm_holds_list_keys(Key key, RawInputModifiers modifiers) => Ui.Run(() =>
+    {
+        var kit = OpenWith("first", "second");
+        var selected = kit.ViewModel.SelectedItem;
+        kit.ViewModel.RequestClearCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        Press(kit, key, modifiers);
+
+        Assert.Same(selected, kit.ViewModel.SelectedItem);
+        _ = kit.Clipboard.DidNotReceiveWithAnyArgs().WriteText(default!);
+        Assert.True(kit.ViewModel.IsConfirmingClear);
+    });
+
     // Wayland: no keystroke can reach other apps, so the pick is copied and a hint says how to paste.
     [Fact]
     public Task Where_paste_back_is_impossible_the_pick_is_copied_with_a_hint() => Ui.Run(() =>

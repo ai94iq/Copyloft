@@ -70,6 +70,22 @@ public sealed class HistoryPageTests
         Assert.Equal("Copied", notice.Text);
     });
 
+    [Fact]
+    public Task Enter_in_the_clear_confirm_cancels() => Ui.Run(async () =>
+    {
+        var hosted = await Open(Clips("one", "two"));
+        hosted.List.SelectedIndex = 2;
+        hosted.List.ContainerFromIndex(2)!.Focus();
+        hosted.Kit.ViewModel.RequestClearCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        hosted.Press(Key.Enter);
+
+        _ = hosted.Kit.Clipboard.DidNotReceiveWithAnyArgs().WriteText(default!);
+        _ = hosted.Kit.Repository.DidNotReceiveWithAnyArgs().ClearUnpinnedAsync(default);
+        Assert.False(hosted.Kit.ViewModel.IsConfirmingClear);
+    });
+
     // The owner's call: History's actions are icons with tooltips beside the search, as in the
     // flyout, instead of a full Select button next to a bare trash icon in the footer.
     private static Button Action(Hosted hosted, string name) => hosted.Page.FindControl<Button>(name)!;

@@ -19,6 +19,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ### Fixed
 - Delete category starts on Cancel, and Enter presses the focused button instead of deleting.
+- While the Clear all confirmation is open, Enter, the arrow keys and Ctrl+1..9 no longer pick or paste a clip; Enter presses the focused button, which starts on Cancel.
 
 ## [0.5.1] - 2026-12-15
 

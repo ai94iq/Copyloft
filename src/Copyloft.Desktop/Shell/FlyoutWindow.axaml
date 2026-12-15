@@ -152,22 +152,5 @@
         </Grid>
       </Border>
 
-      <!-- In-flyout confirmation over everything; Esc cancels -->
-      <Panel x:Name="ConfirmPanel" Grid.RowSpan="3" IsVisible="{Binding IsConfirmingClear}">
-        <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" Opacity="0.6" />
-        <Border Width="260" Padding="16" CornerRadius="8"
-                HorizontalAlignment="Center" VerticalAlignment="Center"
-                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
-                BorderBrush="{DynamicResource SystemControlTransientBorderBrush}" BorderThickness="1"
-                BoxShadow="{DynamicResource CopyloftCardShadow}">
-          <StackPanel Spacing="16">
-            <TextBlock Text="{l:Tr Key=Panel_ClearConfirm}" TextWrapping="Wrap" />
-            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-              <Button Classes="accent" Content="{l:Tr Key=Panel_ClearYes}" Command="{Binding ConfirmClearCommand}" />
-              <Button Content="{l:Tr Key=Common_Cancel}" Command="{Binding CancelClearCommand}" />
-            </StackPanel>
-          </StackPanel>
-        </Border>
-      </Panel>
     </Grid>
 </Window>
