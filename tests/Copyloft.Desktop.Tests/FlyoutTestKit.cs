@@ -62,10 +62,10 @@ internal sealed class FlyoutTestKit : ViewModelKit
     public ManualTime Time { get; } = new();
     public FlyoutWindow Window { get; }
 
-    public FlyoutTestKit(bool canPaste = true)
+    public FlyoutTestKit(bool canPaste = true, double textScale = 1)
     {
         PasteBack.CanPaste.Returns(canPaste);
-        Window = new FlyoutWindow(ViewModel, Platform, PasteBack, Time);
+        Window = new FlyoutWindow(ViewModel, Platform, PasteBack, Time, textScale);
     }
 }
 

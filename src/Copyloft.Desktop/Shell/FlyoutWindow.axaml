@@ -59,6 +59,8 @@
   </Window.Styles>
 
   <!-- The platform draws the frame: Windows 11 rounds it and adds the shadow. -->
+  <!-- Scales the whole flyout with the Windows text size (TextScale). -->
+  <LayoutTransformControl x:Name="TextScaler">
   <Grid x:Name="Root" RowDefinitions="Auto,*,Auto">
       <!-- Search: just the field -->
       <TextBox x:Name="SearchBox" Classes="quiet"
@@ -163,4 +165,5 @@
       </Border>
 
     </Grid>
+  </LayoutTransformControl>
 </Window>

@@ -24,17 +24,29 @@ public sealed partial class FlyoutWindow : Window
     private readonly IFlyoutPlatform _platform;
     private readonly IPasteBack _pasteBack;
     private readonly TimeProvider _time;
+    private readonly double _textScale;
     private IntPtr _previousWindow;
     private DateTimeOffset? _hiddenByDeactivationAt;
 
     public FlyoutWindow(
         ClipboardPanelViewModel viewModel, IFlyoutPlatform platform, IPasteBack pasteBack, TimeProvider time)
+        : this(viewModel, platform, pasteBack, time, TextScale.Read())
+    {
+    }
+
+    internal FlyoutWindow(
+        ClipboardPanelViewModel viewModel, IFlyoutPlatform platform, IPasteBack pasteBack, TimeProvider time,
+        double textScale)
     {
         ViewModel = viewModel;
         _platform = platform;
         _pasteBack = pasteBack;
         _time = time;
+        _textScale = textScale;
         InitializeComponent();
+        Width = WidthDip * textScale;
+        Height = HeightDip * textScale;
+        if (textScale != 1.0) TextScaler.LayoutTransform = new Avalonia.Media.ScaleTransform(textScale, textScale);
         WindowSurface.Attach(this, "CopyloftCardBrush", flyout: true);
         DataContext = viewModel;
         FlowDirection = Culture.IsRtl ? Avalonia.Media.FlowDirection.RightToLeft : Avalonia.Media.FlowDirection.LeftToRight;
@@ -57,14 +69,15 @@ public sealed partial class FlyoutWindow : Window
 
     internal IntPtr PreviousWindow => _previousWindow;
 
-    // Pixel bounds next to the pointer, pushed back inside the work area at the edges.
-    public static PixelRect Place(PixelPoint cursor, PixelRect workArea, double scaling)
+    // Pixel bounds next to the pointer, pushed back inside the work area at the edges; the size
+    // grows with the Windows text size.
+    public static PixelRect Place(PixelPoint cursor, PixelRect workArea, double scaling, double textScale = 1.0)
     {
-        int Px(int dip) => (int)(dip * scaling);
+        int Px(double dip) => (int)(dip * scaling);
         var (x, y) = PanelPlacement.NearCursor(
-            cursor.X, cursor.Y, Px(WidthDip), Px(HeightDip),
+            cursor.X, cursor.Y, Px(WidthDip * textScale), Px(HeightDip * textScale),
             workArea.X, workArea.Y, workArea.Right, workArea.Bottom, Px(MarginDip), Px(CursorGapDip));
-        return new PixelRect(x, y, Px(WidthDip), Px(HeightDip));
+        return new PixelRect(x, y, Px(WidthDip * textScale), Px(HeightDip * textScale));
     }
 
     public void Toggle()
@@ -94,7 +107,7 @@ public sealed partial class FlyoutWindow : Window
 
         var cursor = _platform.Cursor();
         if ((Screens.ScreenFromPoint(cursor) ?? Screens.Primary) is { } screen)
-            Position = Place(cursor, screen.WorkingArea, screen.Scaling).Position;
+            Position = Place(cursor, screen.WorkingArea, screen.Scaling, _textScale).Position;
 
         Show();
         Activate();

@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Copyloft.Desktop.Shell;
 
 namespace Copyloft.Desktop.Tests;
@@ -82,4 +83,22 @@ public sealed class FlyoutWindowTests
 
         Assert.Equal(new PixelPoint(expectedX, expectedY), bounds.Position);
     }
+
+    [Fact]
+    public Task The_flyout_grows_with_the_text_size() => Ui.Run(() =>
+    {
+        var kit = new FlyoutTestKit(textScale: 1.5);
+
+        Assert.Equal((540.0, 720.0), (kit.Window.Width, kit.Window.Height));
+        Assert.Equal(1.5, Assert.IsType<Avalonia.Media.ScaleTransform>(kit.Window.FindControl<LayoutTransformControl>("TextScaler")!.LayoutTransform).ScaleX);
+        Assert.Equal(new PixelSize(540, 720), FlyoutWindow.Place(new PixelPoint(100, 100), new PixelRect(0, 0, 1920, 1080), 1.0, 1.5).Size);
+    });
+
+    [Theory]
+    [InlineData(100, 1.0)]
+    [InlineData(150, 1.5)]
+    [InlineData(90, 1.0)]
+    [InlineData(300, 2.25)]
+    public void Text_size_reads_as_a_clamped_factor(int percent, double factor) =>
+        Assert.Equal(factor, Copyloft.Desktop.Platform.TextScale.Normalize(percent));
 }
