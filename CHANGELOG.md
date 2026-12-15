@@ -33,6 +33,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - The flyout grows with the Windows text size setting instead of staying 360 by 480 with fixed type.
 - A new accent color applies at once; Settings no longer asks for a restart for it.
 - Error text in Dark and Black is WinUI's critical red instead of Fluent's yellow.
+- With a pastel accent in Light, on toggles and the accent swatches stand out from white cards.
 
 ## [0.5.1] - 2026-12-15
 

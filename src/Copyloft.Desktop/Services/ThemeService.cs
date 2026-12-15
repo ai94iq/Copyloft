@@ -28,10 +28,17 @@ public sealed class ThemeService : IThemeService
     public static IReadOnlyList<string> OnAccentKeys { get; } =
     [
         "AccentButtonForeground", "AccentButtonForegroundPointerOver", "AccentButtonForegroundPressed",
-        "ToggleSwitchKnobFillOn", "ToggleSwitchKnobFillOnPointerOver", "ToggleSwitchKnobFillOnPressed",
         "CheckBoxCheckGlyphForegroundChecked", "CheckBoxCheckGlyphForegroundCheckedPointerOver",
         "CheckBoxCheckGlyphForegroundCheckedPressed", "RadioButtonCheckGlyphFill",
     ];
+
+    // An on toggle's track and knob. Pastel tracks read under 3:1 on Light's white cards, so
+    // Light fills them with the accent's Dark2 shade; the knob follows whichever fill it sits on.
+    private static readonly string[] ToggleTrackKeys =
+        ["ToggleSwitchFillOn", "ToggleSwitchFillOnPointerOver", "ToggleSwitchFillOnPressed"];
+
+    private static readonly string[] ToggleKnobKeys =
+        ["ToggleSwitchKnobFillOn", "ToggleSwitchKnobFillOnPointerOver", "ToggleSwitchKnobFillOnPressed"];
 
     public void Apply(AppSettings settings)
     {
@@ -47,7 +54,14 @@ public sealed class ThemeService : IThemeService
         WindowSurface.Apply(settings);
 
         foreach (var key in AccentKeys.Concat(OnAccentKeys)) app.Resources.Remove(key);
-        LightDictionary(app).Remove(AccentTextKey);
+        var light = Dictionary(app, ThemeVariant.Light);
+        var dark = Dictionary(app, ThemeVariant.Dark);
+        foreach (var key in ToggleTrackKeys.Concat(ToggleKnobKeys).Append(AccentTextKey))
+        {
+            light.Remove(key);
+            dark.Remove(key);
+        }
+
         if (settings.Accent is null) return;
 
         var shades = AccentPalette.Shades(settings.Accent);
@@ -58,7 +72,15 @@ public sealed class ThemeService : IThemeService
 
         var onAccent = new SolidColorBrush(OnAccent(Color.Parse(shades.Base)));
         foreach (var key in OnAccentKeys) app.Resources[key] = onAccent;
-        LightDictionary(app)[AccentTextKey] = new SolidColorBrush(Color.Parse(shades.Dark2));
+        light[AccentTextKey] = new SolidColorBrush(Color.Parse(shades.Dark2));
+
+        var lightTrack = Color.Parse(shades.Dark2);
+        foreach (var key in ToggleTrackKeys) light[key] = new SolidColorBrush(lightTrack);
+        foreach (var key in ToggleKnobKeys)
+        {
+            light[key] = new SolidColorBrush(OnAccent(lightTrack));
+            dark[key] = onAccent;
+        }
     }
 
     // Same rule as the swatch check: light accents take black, dark ones white.
@@ -68,14 +90,14 @@ public sealed class ThemeService : IThemeService
         return luminance > 0.25 ? Colors.Black : Colors.White;
     }
 
-    private static IResourceDictionary LightDictionary(Application app)
+    private static IResourceDictionary Dictionary(Application app, ThemeVariant variant)
     {
-        if (!app.Resources.ThemeDictionaries.TryGetValue(ThemeVariant.Light, out var light))
+        if (!app.Resources.ThemeDictionaries.TryGetValue(variant, out var dictionary))
         {
-            light = new ResourceDictionary();
-            app.Resources.ThemeDictionaries[ThemeVariant.Light] = light;
+            dictionary = new ResourceDictionary();
+            app.Resources.ThemeDictionaries[variant] = dictionary;
         }
 
-        return (IResourceDictionary)light;
+        return (IResourceDictionary)dictionary;
     }
 }

@@ -90,7 +90,9 @@
                      Stroke="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" />
             <Ellipse x:Name="SelectionRing" Width="32" Height="32" StrokeThickness="2" Opacity="0"
                      Stroke="{DynamicResource SystemControlForegroundBaseHighBrush}" />
-            <Ellipse Width="20" Height="20" Fill="{TemplateBinding Background}" />
+            <!-- The edge keeps a pastel dot at 3:1 or more against a white card. -->
+            <Ellipse Width="20" Height="20" Fill="{TemplateBinding Background}" StrokeThickness="1"
+                     Stroke="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
           </Panel>
         </ControlTemplate>
       </Setter>

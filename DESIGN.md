@@ -37,7 +37,8 @@ surface follow the WinUI app it replaced (in git history before the swap, ADR 00
 - `ThemeService` overrides two Fluent behaviors in code, because they depend on the chosen
   accent: text and glyphs on an accent fill (accent buttons, checked toggles and boxes) take
   black on a light accent and white on a dark one, and accent-colored text on Light uses the
-  accent's darker shade (`SystemAccentColorDark2`).
+  accent's darker shade (`SystemAccentColorDark2`), as does an on toggle's track, so pastel accents
+  keep 3:1 against white cards. Accent swatches carry a 1 px `SystemControlForegroundBaseMediumBrush` edge.
 - Backdrops (`Services/WindowSurface.cs`): Light and full black are opaque, Dark and System
   show the chosen backdrop, the flyout is always acrylic; a window the backdrop does not reach
   keeps its solid surface.
