@@ -5,6 +5,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ## Contents
 
 - [Unreleased](#unreleased)
+- [0.5.1 - 2026-12-15](#051---2026-12-15)
 - [0.5.0 - 2026-10-16](#050---2026-10-16)
 - [0.4.1 - 2026-10-15](#041---2026-10-15)
 - [0.4.0 - 2026-10-15](#040---2026-10-15)
@@ -16,7 +17,13 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-15
+
+### Changed
+- Updated dependencies: Avalonia 12.2.1, .NET libraries 11.0.1, Serilog 4.4.2.
+
 ### Fixed
+- On Linux (X11 and XWayland) the flyout no longer shows the windows behind it.
 - Installing a release over a local build of the same version no longer leaves files missing. The MSI now treats a same-version package as a separate product instead of an upgrade, and the release workflow fails when any bundled file has a lower version than in the previous release.
 - The Start menu and desktop shortcuts are plain shortcuts, so a damaged install no longer starts a repair that asks for the original MSI.
 
