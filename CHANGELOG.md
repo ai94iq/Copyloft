@@ -34,6 +34,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - A new accent color applies at once; Settings no longer asks for a restart for it.
 - Error text in Dark and Black is WinUI's critical red instead of Fluent's yellow.
 - With a pastel accent in Light, on toggles and the accent swatches stand out from white cards.
+- At the minimum window height, History hides its description so the list keeps room for rows.
 
 ## [0.5.1] - 2026-12-15
 

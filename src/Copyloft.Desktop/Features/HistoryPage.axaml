@@ -57,7 +57,7 @@
     <!-- Header -->
     <StackPanel Grid.Row="0" Spacing="6">
       <TextBlock Text="{l:Tr Key=History_Title}" FontSize="28" FontWeight="SemiBold" />
-      <TextBlock Text="{l:Tr Key=History_Description}"
+      <TextBlock x:Name="HistoryDescription" Text="{l:Tr Key=History_Description}"
                  Foreground="{DynamicResource SystemControlForegroundBaseMediumHighBrush}" />
     </StackPanel>
 

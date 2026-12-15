@@ -57,6 +57,16 @@ public sealed partial class HistoryPage : UserControl
         base.OnDetachedFromVisualTree(e);
     }
 
+    // Below this page height the description gives its line to the list, so the minimum window
+    // still shows about five rows.
+    private const double CompactHeight = 480;
+
+    protected override void OnSizeChanged(SizeChangedEventArgs e)
+    {
+        base.OnSizeChanged(e);
+        HistoryDescription.IsVisible = e.NewSize.Height >= CompactHeight;
+    }
+
     public static bool IsNearEnd(double offset, double viewport, double extent) =>
         offset + viewport >= extent - LoadMoreThreshold;
 

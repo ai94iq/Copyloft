@@ -99,6 +99,21 @@ public sealed class HistoryPageTests
         Assert.True(hosted.Kit.ViewModel.HasPendingDelete);
     });
 
+    [Theory]
+    [InlineData(400, false)]
+    [InlineData(660, true)]
+    public Task The_description_gives_way_in_a_short_window(double height, bool shown) => Ui.Run(async () =>
+    {
+        var kit = Clips("one");
+        var page = new HistoryPage(kit.ViewModel);
+        var window = new Window { Content = page, Width = 560, Height = height };
+        window.Show();
+        await page.LoadAsync();
+        window.UpdateLayout();
+
+        Assert.Equal(shown, page.FindControl<TextBlock>("HistoryDescription")!.IsVisible);
+    });
+
     [Fact]
     public Task Rows_and_headers_have_names() => Ui.Run(async () =>
     {
