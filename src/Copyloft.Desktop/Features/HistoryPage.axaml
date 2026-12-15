@@ -17,6 +17,10 @@
     </Style>
     <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="{DynamicResource CopyloftAccentSubtleBrush}" />
+      <!-- The tint alone is about 1.2:1 against the card; the leading accent edge gives the
+           keyboard row a 3:1 cue apart from the hover wash. -->
+      <Setter Property="BorderBrush" Value="{DynamicResource SystemControlForegroundAccentBrush}" />
+      <Setter Property="BorderThickness" Value="3,0,0,0" />
     </Style>
     <Style Selector="ListBoxItem:disabled /template/ ContentPresenter#PART_ContentPresenter">
       <Setter Property="Background" Value="Transparent" />

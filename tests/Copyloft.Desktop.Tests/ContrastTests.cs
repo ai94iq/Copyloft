@@ -51,4 +51,25 @@ public sealed class ContrastTests
         Assert.True(ratio >= 4.5, $"{variant} placeholder {ratio:F2}:1 {placeholder.Name} {placeholder.Classes}");
         kit.Window.HideFlyout();
     });
+
+    [Theory]
+    [InlineData("Light", "#FFFFFF")]
+    [InlineData("Dark", "#2B2B2B")]
+    public Task The_keyboard_row_has_a_3_to_1_edge(string variant, string card) => Ui.Run(() =>
+    {
+        Application.Current!.RequestedThemeVariant = variant == "Light" ? ThemeVariant.Light : ThemeVariant.Dark;
+        var kit = new FlyoutTestKit();
+        kit.AddClip("alpha");
+        kit.Window.ShowFlyout();
+        kit.ViewModel.MoveSelection(1);
+        Dispatcher.UIThread.RunJobs();
+        kit.Window.UpdateLayout();
+        var row = kit.Window.FindControl<ListBox>("ClipList")!.ContainerFromIndex(0)!;
+        var presenter = row.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().First(p => p.Name == "PART_ContentPresenter");
+
+        Assert.Equal(3, presenter.BorderThickness.Left);
+        var ratio = Contrast.Ratio(Contrast.Of(presenter.BorderBrush), Color.Parse(card));
+        Assert.True(ratio >= 3, $"{variant} edge {ratio:F2}:1");
+        kit.Window.HideFlyout();
+    });
 }
