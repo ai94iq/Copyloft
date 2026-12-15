@@ -32,6 +32,23 @@ public sealed class SettingsPageTests
         Assert.False(kit.Page.FindControl<Control>("NoMatches")!.IsVisible);
     });
 
+    [Fact]
+    public Task Narrow_cards_keep_headers_readable() => Ui.Run(() =>
+    {
+        var kit = new SettingsKit();
+        var window = new Window { Content = kit.Page, Width = 420, Height = 700 };
+        window.Show();
+        window.UpdateLayout();
+
+        var swatches = kit.Page.FindControl<Control>("AccentSwatches")!;
+        var card = swatches.FindAncestorOfType<Copyloft.Desktop.Controls.SettingsCard>()!;
+        var header = card.GetVisualDescendants().OfType<TextBlock>().First(t => t.Text == card.Header);
+
+        Assert.True(header.Bounds.Width >= 160, $"header {header.Bounds.Width}");
+        Assert.True(Avalonia.VisualExtensions.TranslatePoint(swatches, new Avalonia.Point(swatches.Bounds.Width, 0), card)!.Value.X <= card.Bounds.Width,
+            "swatches overflow the card");
+    });
+
     // On Wayland the hotkey only works while a Copyloft window has focus; the note says how to
     // bind a system shortcut instead. Elsewhere it stays out of the way.
     [Fact]

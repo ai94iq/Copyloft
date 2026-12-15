@@ -22,6 +22,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - While the Clear all confirmation is open, Enter, the arrow keys and Ctrl+1..9 no longer pick or paste a clip; Enter presses the focused button, which starts on Cancel.
 - Screen readers hear each clip's text, source and pinned state, and History's group headers as headings, instead of type names.
 - Clip rows work from the keyboard: Delete removes the keyboard row (with undo), Ctrl+P pins it, Shift+F10 or the menu key opens its category menu, and a right-click menu offers the same actions. The flyout footer buttons take keyboard focus.
+- Settings rows no longer break their headers mid-word in a narrow window: the control moves under the header, and the accent swatches and hotkey suggestions wrap.
 
 ## [0.5.1] - 2026-12-15
 
