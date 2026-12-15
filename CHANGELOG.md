@@ -5,6 +5,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ## Contents
 
 - [Unreleased](#unreleased)
+- [0.5.2 - 2026-12-15](#052---2026-12-15)
 - [0.5.1 - 2026-12-15](#051---2026-12-15)
 - [0.5.0 - 2026-10-16](#050---2026-10-16)
 - [0.4.1 - 2026-10-15](#041---2026-10-15)
@@ -16,6 +17,11 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - [0.2.0 - 2026-10-02](#020---2026-10-02)
 
 ## [Unreleased]
+
+## [0.5.2] - 2026-12-15
+
+### Changed
+- New app and tray icon: a stack of clips with the newest in front.
 
 ### Fixed
 - Delete category starts on Cancel, and Enter presses the focused button instead of deleting.
