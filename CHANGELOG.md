@@ -31,6 +31,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - The pin button says Pin or Unpin, matching what a press does.
 - The Copied notice in History reads clearly with every accent color.
 - The flyout grows with the Windows text size setting instead of staying 360 by 480 with fixed type.
+- A new accent color applies at once; Settings no longer asks for a restart for it.
 
 ## [0.5.1] - 2026-12-15
 

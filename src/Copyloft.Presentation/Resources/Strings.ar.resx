@@ -115,7 +115,6 @@
   <data name="Selection_Copy" xml:space="preserve"><value>نسخ</value></data>
   <data name="Selection_Select" xml:space="preserve"><value>تحديد</value></data>
   <data name="Settings_Accent" xml:space="preserve"><value>لون التمييز</value></data>
-  <data name="Settings_AccentHint" xml:space="preserve"><value>يسري التغيير بعد إعادة التشغيل.</value></data>
   <data name="Settings_Appearance" xml:space="preserve"><value>المظهر</value></data>
   <data name="Settings_Backdrop" xml:space="preserve"><value>الخلفية</value></data>
   <data name="Settings_Behavior" xml:space="preserve"><value>السلوك</value></data>

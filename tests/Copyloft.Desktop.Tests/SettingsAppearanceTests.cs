@@ -6,6 +6,8 @@ using Avalonia.VisualTree;
 using Copyloft.Desktop.Controls;
 using Copyloft.Presentation.Hosting;
 
+using NSubstitute;
+
 namespace Copyloft.Desktop.Tests;
 
 public sealed class SettingsAppearanceTests
@@ -41,7 +43,7 @@ public sealed class SettingsAppearanceTests
     });
 
     [Fact]
-    public Task Picking_a_swatch_selects_that_accent_and_offers_a_restart() => Ui.Run(() =>
+    public Task Picking_a_swatch_applies_that_accent() => Ui.Run(() =>
     {
         var kit = new SettingsKit(new AppSettings { Accent = null });
         Host(kit.Page);
@@ -53,7 +55,8 @@ public sealed class SettingsAppearanceTests
 
         Assert.Same(kit.ViewModel.AccentOptions[2], kit.ViewModel.SelectedAccent);
         Assert.Equal(kit.ViewModel.AccentOptions[2].Value, kit.Settings.Current.Accent);
-        Assert.True(restartBar.IsVisible);
+        kit.Theme.Received().Apply(Arg.Is<AppSettings>(s => s.Accent == kit.ViewModel.AccentOptions[2].Value));
+        Assert.False(restartBar.IsVisible);
     });
 
     [Fact]

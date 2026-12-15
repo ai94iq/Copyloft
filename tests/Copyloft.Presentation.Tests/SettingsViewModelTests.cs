@@ -269,7 +269,7 @@ public sealed class SettingsViewModelTests
     }
 
     [Fact]
-    public void Choosing_an_accent_saves_it_and_flags_a_restart()
+    public void Choosing_an_accent_saves_and_applies_it()
     {
         var viewModel = Create();
         var purple = AccentPresets.All.Single(p => p.Key == "Purple").Hex;
@@ -277,23 +277,10 @@ public sealed class SettingsViewModelTests
         viewModel.SelectedAccent = viewModel.AccentOptions.Single(o => o.Value == purple);
 
         Assert.Equal(purple, _store.Saved?.Accent);
-        Assert.True(viewModel.HasAccentChange);
-        Assert.True(viewModel.NeedsRestart);
+        _theme.Received(1).Apply(Arg.Is<AppSettings>(s => s.Accent == purple));
+        Assert.False(viewModel.NeedsRestart);
         Assert.True(viewModel.SelectedAccent.IsSelected);
         Assert.Single(viewModel.AccentOptions, o => o.IsSelected);
-    }
-
-    [Fact]
-    public void Going_back_to_the_saved_accent_needs_no_restart()
-    {
-        var viewModel = Create();
-        var purple = AccentPresets.All.Single(p => p.Key == "Purple").Hex;
-        viewModel.SelectedAccent = viewModel.AccentOptions.Single(o => o.Value == purple);
-
-        viewModel.SelectedAccent = viewModel.AccentOptions[0];
-
-        Assert.False(viewModel.HasAccentChange);
-        Assert.False(viewModel.NeedsRestart);
     }
 
     [Fact]
@@ -305,7 +292,6 @@ public sealed class SettingsViewModelTests
         var viewModel = Create();
 
         Assert.Equal(green, viewModel.SelectedAccent.Value);
-        Assert.False(viewModel.HasAccentChange);
     }
 
     [Fact]

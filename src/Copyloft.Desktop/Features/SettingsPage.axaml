@@ -130,7 +130,7 @@
                         DisplayMemberBinding="{ReflectionBinding Label}" />
             </controls:SettingsCard>
             <Border Classes="divider" />
-            <controls:SettingsCard Header="{l:Tr Key=Settings_Accent}" Description="{l:Tr Key=Settings_AccentHint}">
+            <controls:SettingsCard Header="{l:Tr Key=Settings_Accent}">
               <ItemsControl x:Name="AccentSwatches" ItemsSource="{Binding AccentOptions}">
                 <ItemsControl.ItemsPanel>
                   <ItemsPanelTemplate>

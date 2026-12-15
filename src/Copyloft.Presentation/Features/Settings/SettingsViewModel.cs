@@ -27,7 +27,6 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly Lazy<IHotkeyRegistration> _hotkeyRegistration;
     private readonly ILogger<SettingsViewModel> _log;
     private readonly string _initialLanguage;
-    private readonly string? _initialAccent;
     private bool _checkedForUpdates;
     private CancellationTokenSource? _pruneCts;
     private bool _loading = true;
@@ -57,7 +56,6 @@ public sealed partial class SettingsViewModel : ObservableObject
         _hotkeyRegistration = hotkeyRegistration;
         _log = log;
         _initialLanguage = settings.Current.Language;
-        _initialAccent = settings.Current.Accent;
 
         SelectedTheme = ThemeOptions.FirstOrDefault(o => o.Value == settings.Current.Theme)
             ?? ThemeOptions.First(o => o.Value == AppTheme.Light);
@@ -394,7 +392,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     // Resx keys per settings group, in the page's order, so a search can hide whole groups.
     private static readonly string[][] Groups =
     [
-        ["Settings_Theme", "Settings_Accent", "Settings_AccentHint", "Settings_Backdrop", "Theme_Black", "Settings_Language", "Settings_LanguageHint"],
+        ["Settings_Theme", "Settings_Accent", "Settings_Backdrop", "Theme_Black", "Settings_Language", "Settings_LanguageHint"],
         ["Settings_TrayIcon", "Settings_ShowTrayIcon", "Settings_DoubleClickTray"],
         [
             "Settings_RunAtStartup", "Settings_RunAtStartupHint",
@@ -490,10 +488,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     // The language only applies on a fresh start; the page offers a restart when it differs.
     public bool HasLanguageChange => SelectedLanguage is { } selected && selected.Value != _initialLanguage;
 
-    // The accent applies at startup too: WinUI reads the accent resources when controls load.
-    public bool HasAccentChange => SelectedAccent.Value != _initialAccent;
-
-    public bool NeedsRestart => HasLanguageChange || HasAccentChange;
+    public bool NeedsRestart => HasLanguageChange;
 
     // AppSettings.Language takes effect on the next start; Culture.Configure reads it once.
     partial void OnSelectedLanguageChanged(Option<string> value)
@@ -507,9 +502,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         foreach (var option in AccentOptions) option.IsSelected = option == value;
 
-        Save(_settings.Current with { Accent = value.Value });
-        OnPropertyChanged(nameof(HasAccentChange));
-        OnPropertyChanged(nameof(NeedsRestart));
+        ApplyTheme(_settings.Current with { Accent = value.Value });
     }
 
     partial void OnShowTrayIconChanged(bool value) =>
@@ -674,7 +667,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
-    // Theme and backdrop show on screen right away, so they are re-applied as well as saved.
+    // Theme, backdrop and accent show on screen right away, so they are re-applied as well as saved.
     private void ApplyTheme(AppSettings next)
     {
         if (_loading) return;

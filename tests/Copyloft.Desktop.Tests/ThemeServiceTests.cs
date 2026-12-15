@@ -95,4 +95,24 @@ public sealed class ThemeServiceTests
         Assert.Equal(Color.Parse(shades.Dark2), Assert.IsType<ISolidColorBrush>(light, exactMatch: false).Color);
         Assert.Equal(Color.Parse(shades.Light3), Assert.IsType<ISolidColorBrush>(dark, exactMatch: false).Color);
     });
+
+    [Fact]
+    public Task A_new_accent_repaints_an_open_accent_button() => Ui.Run(() =>
+    {
+        var service = new ThemeService();
+        service.Apply(new AppSettings { Theme = AppTheme.Light, Accent = "#0F766E" });
+        var button = new Avalonia.Controls.Button { Classes = { "accent" }, Content = "Go" };
+        var window = new Avalonia.Controls.Window { Content = button, Width = 200, Height = 100 };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        service.Apply(new AppSettings { Theme = AppTheme.Light, Accent = "#5C2E91" });
+        Dispatcher.UIThread.RunJobs();
+        var presenter = System.Linq.Enumerable.First(Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(button)
+            .OfType<Avalonia.Controls.Presenters.ContentPresenter>());
+
+        Assert.Equal(Color.Parse("#5C2E91"), Assert.IsType<ISolidColorBrush>(presenter.Background, exactMatch: false).Color);
+        window.Close();
+        service.Apply(new AppSettings());
+    });
 }
