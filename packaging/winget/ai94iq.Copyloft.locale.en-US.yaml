@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
 PackageIdentifier: ai94iq.Copyloft
-PackageVersion: 0.3.0
+PackageVersion: 0.5.1
 PackageLocale: en-US
 Publisher: Abdulwahb Isam
 PublisherUrl: https://github.com/ai94iq
@@ -20,6 +20,6 @@ Tags:
   - clipboard-manager
   - productivity
   - tray
-ReleaseNotesUrl: https://github.com/ai94iq/Copyloft/releases/tag/v0.3.0
+ReleaseNotesUrl: https://github.com/ai94iq/Copyloft/releases/tag/v0.5.1
 ManifestType: defaultLocale
 ManifestVersion: 1.6.0
