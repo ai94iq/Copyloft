@@ -92,7 +92,8 @@
   <data name="Panel_NoResults" xml:space="preserve"><value>لا عناصر مطابقة</value></data>
   <data name="Panel_NoResultsHint" xml:space="preserve"><value>جرّب كلمة بحث أخرى.</value></data>
   <data name="Panel_OpenFullHistory" xml:space="preserve"><value>فتح السجل الكامل</value></data>
-  <data name="Panel_PinToggle" xml:space="preserve"><value>تثبيت أو إلغاء التثبيت</value></data>
+  <data name="Panel_Pin" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Panel_Unpin" xml:space="preserve"><value>إلغاء التثبيت</value></data>
   <data name="Panel_SearchPlaceholder" xml:space="preserve"><value>ابحث في عناصرك</value></data>
   <data name="Password_ChangeTitle" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
   <data name="Password_Confirm" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>

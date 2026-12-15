@@ -46,6 +46,9 @@ public sealed partial class ClipItemViewModel : ObservableObject
         }
     }
 
+    /// <summary>The pin button's name: what a press does now, "Pin" or "Unpin".</summary>
+    public string PinActionName => Tr.Get(IsPinned ? "Panel_Unpin" : "Panel_Pin");
+
     /// <summary>What a screen reader says for the row: the text or "Image", its source, and "Pinned".</summary>
     public string AccessibleName
     {
@@ -111,6 +114,7 @@ public sealed partial class ClipItemViewModel : ObservableObject
         base.OnPropertyChanged(e);
         if (e.PropertyName is nameof(Preview) or nameof(SourceText) or nameof(IsPinned) or nameof(HasImage))
             OnPropertyChanged(nameof(AccessibleName));
+        if (e.PropertyName is nameof(IsPinned)) OnPropertyChanged(nameof(PinActionName));
     }
 
     partial void OnTextChanged(string value) => OnPropertyChanged(nameof(Preview));

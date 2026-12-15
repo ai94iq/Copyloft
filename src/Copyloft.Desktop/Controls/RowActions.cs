@@ -42,7 +42,7 @@ internal static class RowActions
     {
         Items =
         {
-            new MenuItem { Header = Tr.Get("Panel_PinToggle"), Command = item.TogglePinCommand, InputGesture = new KeyGesture(Key.P, KeyModifiers.Control) },
+            new MenuItem { Header = item.PinActionName, Command = item.TogglePinCommand, InputGesture = new KeyGesture(Key.P, KeyModifiers.Control) },
             new MenuItem { Header = Tr.Get("Panel_Category"), Command = item.CategoryCommand, InputGesture = new KeyGesture(Key.F10, KeyModifiers.Shift) },
             new MenuItem { Header = Tr.Get("Panel_Delete"), Command = item.DeleteCommand, InputGesture = new KeyGesture(Key.Delete) },
         },

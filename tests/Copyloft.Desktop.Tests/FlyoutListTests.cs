@@ -3,6 +3,7 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Copyloft.Desktop.Controls;
 using Copyloft.Presentation.Features.ClipboardPanel;
 using NSubstitute;
@@ -126,6 +127,24 @@ public sealed class FlyoutListTests
         var kit = OpenWith("first");
 
         Assert.True(kit.Window.FindControl<Button>(name)!.Focusable);
+    });
+
+    [Theory]
+    [InlineData(false, "Pin")]
+    [InlineData(true, "Unpin")]
+    public Task The_pin_button_says_what_it_does(bool pinned, string expected) => Ui.Run(() =>
+    {
+        var kit = new FlyoutTestKit();
+        kit.StoreClip("first", pinned);
+        kit.ViewModel.Items.Add(new ClipItemViewModel(new Copyloft.Core.Models.ClipListItem(1, "first", "Notepad", pinned, DateTimeOffset.UtcNow,
+            new Copyloft.Core.Models.PageCursor("x", 1)), Substitute.For<Copyloft.Presentation.Services.IDateFormatter>(), kit.ViewModel));
+        kit.Window.ShowFlyout();
+        Dispatcher.UIThread.RunJobs();
+        var row = kit.Window.FindControl<ListBox>("ClipList")!.ContainerFromIndex(0)!;
+        var pin = row.GetVisualDescendants().OfType<Button>().Single(b => b.Command == ((ClipItemViewModel)row.DataContext!).TogglePinCommand);
+
+        Assert.Equal(expected, Avalonia.Automation.AutomationProperties.GetName(pin));
+        Assert.Equal(expected, ToolTip.GetTip(pin));
     });
 
     [Fact]

@@ -44,8 +44,8 @@
     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
       <Button Classes="row"
               Command="{Binding TogglePinCommand}"
-              ToolTip.Tip="{l:Tr Key=Panel_PinToggle}"
-              AutomationProperties.Name="{l:Tr Key=Panel_PinToggle}">
+              ToolTip.Tip="{Binding PinActionName}"
+              AutomationProperties.Name="{Binding PinActionName}">
         <Panel>
           <controls:AppIcon Kind="Pin" IsVisible="{Binding !IsPinned}" />
           <controls:AppIcon Kind="PinOff" IsVisible="{Binding IsPinned}" />

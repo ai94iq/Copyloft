@@ -92,7 +92,8 @@
   <data name="Panel_NoResults" xml:space="preserve"><value>No matching clips</value></data>
   <data name="Panel_NoResultsHint" xml:space="preserve"><value>Try a different search term.</value></data>
   <data name="Panel_OpenFullHistory" xml:space="preserve"><value>Open full history</value></data>
-  <data name="Panel_PinToggle" xml:space="preserve"><value>Pin or unpin</value></data>
+  <data name="Panel_Pin" xml:space="preserve"><value>Pin</value></data>
+  <data name="Panel_Unpin" xml:space="preserve"><value>Unpin</value></data>
   <data name="Panel_SearchPlaceholder" xml:space="preserve"><value>Search your clips</value></data>
   <data name="Password_ChangeTitle" xml:space="preserve"><value>Change password</value></data>
   <data name="Password_Confirm" xml:space="preserve"><value>Confirm password</value></data>
