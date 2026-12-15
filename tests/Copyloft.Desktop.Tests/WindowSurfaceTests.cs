@@ -137,6 +137,21 @@ public sealed class WindowSurfaceTests
         Assert.Equal(Color.Parse("#2B2B2B"), color);
     }
 
+    [Theory]
+    [InlineData("#0000FF", "#80007F")]
+    [InlineData("#80FFFFFF", "#800000")]
+    public Task A_translucent_surface_paints_opaque(string canvas, string expected) => Ui.Run(() =>
+    {
+        var window = new Window();
+        window.Resources["TestSurface"] = new SolidColorBrush(Color.Parse("#80FF0000"));
+        window.Resources["CopyloftCanvasBrush"] = new SolidColorBrush(Color.Parse(canvas));
+        WindowSurface.Attach(window, "TestSurface");
+        Shown(window);
+
+        Assert.Equal(Color.Parse(expected), Assert.IsType<ISolidColorBrush>(window.Background, exactMatch: false).Color);
+        window.Close();
+    });
+
     [Fact]
     public void Over_keeps_an_opaque_color_unchanged()
     {
