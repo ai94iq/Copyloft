@@ -46,6 +46,7 @@ public sealed partial class FlyoutWindow : Window
         viewModel.ItemActivated += (_, _) => PasteBack();
         viewModel.SelectionCopied += (_, _) => HideFlyout();
         ClearConfirm.Attach(this, viewModel);
+        ListNames.Attach(ClipList);
         viewModel.CategoryMenuRequested += item => _ = CategoryMenu.ShowAsync(CategoryMenu.Anchor(ClipList, item), item, viewModel);
     }
 

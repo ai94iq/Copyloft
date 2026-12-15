@@ -33,6 +33,7 @@
   <data name="Clip_Time_Hours" xml:space="preserve"><value>{0}h</value></data>
   <data name="Clip_Time_Minutes" xml:space="preserve"><value>{0}m</value></data>
   <data name="Clip_Time_Now" xml:space="preserve"><value>now</value></data>
+  <data name="Clip_Image" xml:space="preserve"><value>Image</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="Common_Disabled" xml:space="preserve"><value>Disabled</value></data>

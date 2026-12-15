@@ -86,6 +86,22 @@ public sealed class HistoryPageTests
         Assert.False(hosted.Kit.ViewModel.IsConfirmingClear);
     });
 
+    [Fact]
+    public Task Rows_and_headers_have_names() => Ui.Run(async () =>
+    {
+        var kit = new ViewModelKit();
+        kit.StoreClip("one", pinned: true);
+        var hosted = await Open(kit);
+
+        var header = hosted.List.ContainerFromIndex(0)!;
+        var row = hosted.List.ContainerFromIndex(1)!;
+
+        Assert.Equal("Pinned", Avalonia.Automation.AutomationProperties.GetName(header));
+        Assert.Equal(2, Avalonia.Automation.AutomationProperties.GetHeadingLevel(header));
+        Assert.StartsWith("one, Notepad", Avalonia.Automation.AutomationProperties.GetName(row));
+        Assert.EndsWith(", Pinned", Avalonia.Automation.AutomationProperties.GetName(row));
+    });
+
     // The owner's call: History's actions are icons with tooltips beside the search, as in the
     // flyout, instead of a full Select button next to a bare trash icon in the footer.
     private static Button Action(Hosted hosted, string name) => hosted.Page.FindControl<Button>(name)!;

@@ -35,6 +35,7 @@ public sealed partial class HistoryPage : UserControl
         // Picking the locked category that is already selected changes nothing; ask again.
         CategoryFilter.DropDownClosed += (_, _) => UiTask.Run(UnlockSelectedFilterAsync, "Unlocking the category filter");
         ClearConfirm.Attach(this, viewModel);
+        ListNames.Attach(ClipList);
         viewModel.CategoryMenuRequested += item => _ = CategoryMenu.ShowAsync(CategoryMenu.Anchor(ClipList, item), item, viewModel);
     }
 

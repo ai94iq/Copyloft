@@ -33,6 +33,7 @@
   <data name="Clip_Time_Hours" xml:space="preserve"><value>{0} س</value></data>
   <data name="Clip_Time_Minutes" xml:space="preserve"><value>{0} د</value></data>
   <data name="Clip_Time_Now" xml:space="preserve"><value>الآن</value></data>
+  <data name="Clip_Image" xml:space="preserve"><value>صورة</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
   <data name="Common_Disabled" xml:space="preserve"><value>معطّل</value></data>

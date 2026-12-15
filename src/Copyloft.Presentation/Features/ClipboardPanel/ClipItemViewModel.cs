@@ -46,6 +46,17 @@ public sealed partial class ClipItemViewModel : ObservableObject
         }
     }
 
+    /// <summary>What a screen reader says for the row: the text or "Image", its source, and "Pinned".</summary>
+    public string AccessibleName
+    {
+        get
+        {
+            var parts = new List<string>(3) { HasImage ? Tr.Get("Clip_Image") : Preview, SourceText };
+            if (IsPinned) parts.Add(Tr.Get("History_Pinned"));
+            return string.Join(", ", parts);
+        }
+    }
+
     public void UpdateFrom(ClipListItem model, IDateFormatter dates)
     {
         Text = model.Text;
@@ -94,6 +105,13 @@ public sealed partial class ClipItemViewModel : ObservableObject
 
     [RelayCommand]
     private void Category() => _panel.RequestCategoryMenu(this);
+
+    protected override void OnPropertyChanged(System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        base.OnPropertyChanged(e);
+        if (e.PropertyName is nameof(Preview) or nameof(SourceText) or nameof(IsPinned) or nameof(HasImage))
+            OnPropertyChanged(nameof(AccessibleName));
+    }
 
     partial void OnTextChanged(string value) => OnPropertyChanged(nameof(Preview));
 

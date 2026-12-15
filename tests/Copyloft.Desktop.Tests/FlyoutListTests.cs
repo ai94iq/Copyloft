@@ -56,6 +56,15 @@ public sealed class FlyoutListTests
     });
 
     [Fact]
+    public Task Rows_have_screen_reader_names() => Ui.Run(() =>
+    {
+        var kit = OpenWith("alpha");
+        var list = kit.Window.FindControl<ListBox>("ClipList")!;
+
+        Assert.StartsWith("alpha, Notepad", Avalonia.Automation.AutomationProperties.GetName(list.ContainerFromIndex(0)!));
+    });
+
+    [Fact]
     public Task Enter_in_the_clear_confirm_cancels() => Ui.Run(() =>
     {
         var kit = OpenWith("first");
