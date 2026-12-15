@@ -15,6 +15,7 @@ public sealed partial class InlineDialog : UserControl
 {
     private readonly TaskCompletionSource<bool> _result = new();
     private OverlayLayer? _layer;
+    private IInputElement? _opener;
 
     public InlineDialog(string title, string primaryText, params Control[] content)
     {
@@ -57,6 +58,7 @@ public sealed partial class InlineDialog : UserControl
     {
         _layer = OverlayLayer.GetOverlayLayer(anchor)
             ?? throw new InvalidOperationException("The anchor is not in a window.");
+        _opener = TopLevel.GetTopLevel(anchor)?.FocusManager?.GetFocusedElement();
         Width = _layer.Bounds.Width;
         Height = _layer.Bounds.Height;
         _layer.PropertyChanged += OnLayerResized;
@@ -109,6 +111,8 @@ public sealed partial class InlineDialog : UserControl
             _layer.PropertyChanged -= OnLayerResized;
             _layer.Children.Remove(this);
         }
+
+        _opener?.Focus();
 
         _result.TrySetResult(accepted);
     }

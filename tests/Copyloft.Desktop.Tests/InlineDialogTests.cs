@@ -1,4 +1,7 @@
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.VisualTree;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
@@ -177,5 +180,41 @@ public sealed class InlineDialogTests
         DialogDriver.Press(button, Key.Enter);
 
         Assert.Equal(expected, await result.WaitAsync(TimeSpan.FromSeconds(5)));
+    });
+
+    [Fact]
+    public Task Tab_stays_inside_the_dialog() => Ui.Run(() =>
+    {
+        var outside = new Button { Content = "Outside" };
+        var window = new Window { Width = 400, Height = 400, Content = new StackPanel { Children = { outside, new Button { Content = "Other" } } } };
+        window.Show();
+        var (dialog, _) = Build();
+        _ = dialog.ShowAsync(window);
+        Dispatcher.UIThread.RunJobs();
+
+        for (var i = 0; i < 4; i++)
+        {
+            window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.None, null);
+            Dispatcher.UIThread.RunJobs();
+            var focused = window.FocusManager!.GetFocusedElement() as Visual;
+            Assert.True(focused is not null && dialog.IsVisualAncestorOf(focused), $"tab {i} left the dialog");
+        }
+    });
+
+    [Fact]
+    public Task Closing_returns_focus_to_the_opener() => Ui.Run(async () =>
+    {
+        var opener = new Button { Content = "Open" };
+        var window = new Window { Width = 400, Height = 400, Content = opener };
+        window.Show();
+        opener.Focus();
+        var (dialog, _) = Build();
+        var result = dialog.ShowAsync(window);
+        Dispatcher.UIThread.RunJobs();
+
+        DialogDriver.Click(dialog.FindControl<Button>("CancelButton")!);
+        await result.WaitAsync(TimeSpan.FromSeconds(5));
+
+        Assert.True(opener.IsFocused);
     });
 }

@@ -3,7 +3,7 @@
              xmlns:l="using:Copyloft.Desktop.Localization"
              x:Class="Copyloft.Desktop.Controls.InlineDialog">
   <!-- A dialog drawn inside its window: a scrim over the window, a card in the middle. -->
-  <Panel>
+  <Panel KeyboardNavigation.TabNavigation="Cycle">
     <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" Opacity="0.6" />
     <Border Width="320" Padding="20" CornerRadius="8"
             HorizontalAlignment="Center" VerticalAlignment="Center"
