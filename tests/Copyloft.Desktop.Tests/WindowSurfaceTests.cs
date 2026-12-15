@@ -130,7 +130,7 @@ public sealed class WindowSurfaceTests
     }
 
     [Fact]
-    public void Over_lays_a_translucent_card_over_the_canvas_as_an_opaque_color()
+    public void Over_blends_card_over_canvas()
     {
         var color = WindowSurface.Over(Color.Parse("#0DFFFFFF"), Color.Parse("#202020"));
 
