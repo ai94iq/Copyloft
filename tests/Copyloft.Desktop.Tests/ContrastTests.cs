@@ -90,4 +90,17 @@ public sealed class ContrastTests
         Assert.True(ratio >= 4.5, $"{variant} notice {ratio:F2}:1");
         window.Close();
     });
+
+    [Theory]
+    [InlineData("Dark", "#2B2B2B")]
+    [InlineData("Black", "#000000")]
+    public Task Errors_read_as_critical_in_dark(string variant, string card) => Ui.Run(() =>
+    {
+        var theme = variant == "Dark" ? ThemeVariant.Dark : ThemeService.Black;
+        Application.Current!.TryGetResource("SystemControlErrorTextForegroundBrush", theme, out var brush);
+
+        var color = Contrast.Of(brush as IBrush);
+        Assert.Equal(Color.Parse("#FF99A4"), color);
+        Assert.True(Contrast.Ratio(color, Color.Parse(card)) >= 4.5);
+    });
 }

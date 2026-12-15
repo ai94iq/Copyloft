@@ -63,6 +63,9 @@
            surfaces it is too dark to read, so Dark takes the Light3 shade, as WinUI's
            AccentTextFillColorPrimary does (Light takes Dark2 in ThemeService). -->
       <SolidColorBrush x:Key="SystemControlForegroundAccentBrush" Color="{DynamicResource SystemAccentColorLight3}" />
+      <!-- Fluent v1's dark error text is yellow (#FFF000) and reads as a caution: WinUI's dark
+           SystemFillColorCritical, 6.97:1 on the #2B2B2B card. -->
+      <SolidColorBrush x:Key="SystemControlErrorTextForegroundBrush" Color="#FF99A4" />
       <SolidColorBrush x:Key="ButtonBackground" Color="#0FFFFFFF" />
       <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#15FFFFFF" />
       <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#08FFFFFF" />
