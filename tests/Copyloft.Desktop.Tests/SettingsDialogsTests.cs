@@ -121,6 +121,18 @@ public sealed class SettingsDialogsTests
         await kit.Categories.Received().DeleteAsync(3, Arg.Any<CancellationToken>());
     });
 
+    [Fact]
+    public Task Delete_starts_on_cancel() => Ui.Run(async () =>
+    {
+        var (kit, window) = await Open(passwordSet: false, new Category(3, "Bank"));
+
+        DialogDriver.Click(RowButton(kit, "delete"));
+        var dialog = DialogDriver.Open(window);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(dialog.FindControl<Button>("CancelButton")!.IsFocused);
+    });
+
     // Deleting a locked category frees its clips into the open history.
     [Fact]
     public Task Locked_delete_needs_password() => Ui.Run(async () =>

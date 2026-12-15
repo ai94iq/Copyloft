@@ -8,8 +8,9 @@ using Avalonia.Threading;
 namespace Copyloft.Desktop.Controls;
 
 // Main's ContentDialog, drawn inside the window on its overlay layer. A separate modal window
-// would take the focus, and the flyout hides as soon as it loses it. Enter accepts and Esc
-// cancels; window key handlers stand aside while a dialog is open (IsOpenIn).
+// would take the focus, and the flyout hides as soon as it loses it. Enter accepts (a
+// destructive one leaves Enter to the focused button) and Esc cancels; window key handlers
+// stand aside while a dialog is open (IsOpenIn).
 public sealed partial class InlineDialog : UserControl
 {
     private readonly TaskCompletionSource<bool> _result = new();
@@ -30,6 +31,9 @@ public sealed partial class InlineDialog : UserControl
 
     // Runs on the primary button or Enter; false keeps the dialog open (a wrong password).
     public Func<Task<bool>>? Accept { get; set; }
+
+    /// <summary>Starts on Cancel, and Enter presses the focused button instead of accepting.</summary>
+    public bool IsDestructive { get; init; }
 
     public bool IsPrimaryEnabled
     {
@@ -61,7 +65,9 @@ public sealed partial class InlineDialog : UserControl
         // The first input takes the focus once the card is laid out.
         Dispatcher.UIThread.Post(() =>
         {
-            var first = ContentHost.Children.OfType<InputElement>().FirstOrDefault(c => c.Focusable) ?? PrimaryButton;
+            var first = IsDestructive
+                ? CancelButton
+                : ContentHost.Children.OfType<InputElement>().FirstOrDefault(c => c.Focusable) ?? PrimaryButton;
             first.Focus();
         });
         return _result.Task;
@@ -81,7 +87,7 @@ public sealed partial class InlineDialog : UserControl
             Close(false);
             e.Handled = true;
         }
-        else if (e.Key == Key.Enter)
+        else if (e.Key == Key.Enter && !IsDestructive)
         {
             if (IsPrimaryEnabled) UiTask.Run(AcceptAsync, "A dialog action");
             e.Handled = true;

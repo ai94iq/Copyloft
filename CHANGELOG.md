@@ -17,6 +17,9 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Fixed
+- Delete category starts on Cancel, and Enter presses the focused button instead of deleting.
+
 ## [0.5.1] - 2026-12-15
 
 ### Changed

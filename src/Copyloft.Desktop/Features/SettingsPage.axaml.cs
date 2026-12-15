@@ -175,7 +175,7 @@ public sealed partial class SettingsPage : UserControl
             return;
 
         var message = new TextBlock { Text = Tr.Format("Category_DeleteConfirm", row.Name), TextWrapping = Avalonia.Media.TextWrapping.Wrap };
-        if (await new InlineDialog(Tr.Get("Category_DeleteTitle"), Tr.Get("Common_Delete"), message).ShowAsync(this))
+        if (await new InlineDialog(Tr.Get("Category_DeleteTitle"), Tr.Get("Common_Delete"), message) { IsDestructive = true }.ShowAsync(this))
             await ViewModel.DeleteCategoryAsync(row.Id);
     }
 

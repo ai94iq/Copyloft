@@ -146,4 +146,36 @@ public sealed class InlineDialogTests
         Assert.True(error.IsVisible);
         Assert.Equal("Taken", error.Text);
     });
+
+    private static InlineDialog Destructive() =>
+        new("Delete category", "Delete", new TextBlock { Text = "Delete Work?" }) { IsDestructive = true };
+
+    [Fact]
+    public Task A_destructive_dialog_focuses_cancel() => Ui.Run(() =>
+    {
+        var window = DialogDriver.Window();
+        var dialog = Destructive();
+
+        _ = dialog.ShowAsync(window);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.True(dialog.FindControl<Button>("CancelButton")!.IsFocused);
+    });
+
+    [Theory]
+    [InlineData("CancelButton", false)]
+    [InlineData("PrimaryButton", true)]
+    public Task Destructive_enter_presses_the_focused_button(string focused, bool expected) => Ui.Run(async () =>
+    {
+        var window = DialogDriver.Window();
+        var dialog = Destructive();
+        var result = dialog.ShowAsync(window);
+        Dispatcher.UIThread.RunJobs();
+        var button = dialog.FindControl<Button>(focused)!;
+        button.Focus();
+
+        DialogDriver.Press(button, Key.Enter);
+
+        Assert.Equal(expected, await result.WaitAsync(TimeSpan.FromSeconds(5)));
+    });
 }
