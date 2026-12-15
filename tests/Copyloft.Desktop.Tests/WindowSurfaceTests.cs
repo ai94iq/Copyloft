@@ -153,6 +153,30 @@ public sealed class WindowSurfaceTests
     });
 
     [Fact]
+    public void Over_keeps_each_channel_apart()
+    {
+        var color = WindowSurface.Over(Color.Parse("#80FF0000"), Color.Parse("#0000FF"));
+
+        Assert.Equal(Color.Parse("#80007F"), color);
+    }
+
+    [Fact]
+    public void Over_clear_shows_the_under_color()
+    {
+        var color = WindowSurface.Over(Color.Parse("#00123456"), Color.Parse("#ABCDEF"));
+
+        Assert.Equal(Color.Parse("#ABCDEF"), color);
+    }
+
+    [Fact]
+    public void Over_rounds_half_fractions_up()
+    {
+        var color = WindowSurface.Over(Color.Parse("#C0C8C8C8"), Colors.Black);
+
+        Assert.Equal(Color.Parse("#979797"), color);
+    }
+
+    [Fact]
     public void Over_keeps_an_opaque_color_unchanged()
     {
         var color = WindowSurface.Over(Color.Parse("#FF336699"), Colors.Black);
