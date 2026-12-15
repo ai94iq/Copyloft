@@ -90,8 +90,11 @@ internal static class WindowSurface
             })));
     }
 
-    // A translucent surface with no backdrop behind it shows whatever window sits underneath
-    // where the compositor honours alpha (X11 and XWayland), so it is laid over the canvas.
+    /// <summary>
+    /// Lays <paramref name="top"/> over <paramref name="under"/> as an opaque color. A translucent
+    /// surface with no backdrop behind it shows whatever window sits underneath where the compositor
+    /// honours alpha (X11 and XWayland), so it is laid over the canvas.
+    /// </summary>
     internal static Color Over(Color top, Color under)
     {
         var a = top.A / 255.0;
