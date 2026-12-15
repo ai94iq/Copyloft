@@ -47,6 +47,7 @@ public sealed partial class FlyoutWindow : Window
         viewModel.SelectionCopied += (_, _) => HideFlyout();
         ClearConfirm.Attach(this, viewModel);
         ListNames.Attach(ClipList);
+        RowActions.Attach(ClipList);
         viewModel.CategoryMenuRequested += item => _ = CategoryMenu.ShowAsync(CategoryMenu.Anchor(ClipList, item), item, viewModel);
     }
 
@@ -138,7 +139,8 @@ public sealed partial class FlyoutWindow : Window
         Hint.ShowAt(position);
     }
 
-    // Arrows move the selection, Enter picks it, Ctrl+1..9 pick a row, Esc steps back.
+    // Arrows move the selection, Enter picks it, Ctrl+1..9 pick a row, Esc steps back; the row
+    // keys (RowActions) act on the keyboard row.
     private void OnKeyDown(object? sender, KeyEventArgs e)
     {
         if (InlineDialog.IsOpenIn(this)) return;     // Enter and Esc belong to the dialog
@@ -162,8 +164,11 @@ public sealed partial class FlyoutWindow : Window
                 var index = e.Key - Key.D1;
                 if (index < ViewModel.Items.Count) ViewModel.Activate(ViewModel.Items[index]);
                 break;
-            default:
+            case Key.Delete when RowActions.DeleteEditsText(SearchBox):
                 return;
+            default:
+                if (!RowActions.Handle(e, ViewModel.SelectedItem)) return;
+                break;
         }
 
         e.Handled = true;

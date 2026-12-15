@@ -87,6 +87,19 @@ public sealed class HistoryPageTests
     });
 
     [Fact]
+    public Task Delete_removes_the_focused_row() => Ui.Run(async () =>
+    {
+        var hosted = await Open(Clips("one", "two"));
+        hosted.List.SelectedIndex = 2;
+        hosted.List.ContainerFromIndex(2)!.Focus();
+
+        hosted.Press(Key.Delete);
+
+        Assert.Single(hosted.Kit.ViewModel.Items);
+        Assert.True(hosted.Kit.ViewModel.HasPendingDelete);
+    });
+
+    [Fact]
     public Task Rows_and_headers_have_names() => Ui.Run(async () =>
     {
         var kit = new ViewModelKit();

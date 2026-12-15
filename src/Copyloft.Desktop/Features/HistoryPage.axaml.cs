@@ -36,6 +36,7 @@ public sealed partial class HistoryPage : UserControl
         CategoryFilter.DropDownClosed += (_, _) => UiTask.Run(UnlockSelectedFilterAsync, "Unlocking the category filter");
         ClearConfirm.Attach(this, viewModel);
         ListNames.Attach(ClipList);
+        RowActions.Attach(ClipList);
         viewModel.CategoryMenuRequested += item => _ = CategoryMenu.ShowAsync(CategoryMenu.Anchor(ClipList, item), item, viewModel);
     }
 
@@ -72,6 +73,10 @@ public sealed partial class HistoryPage : UserControl
         else if (e.Key == Key.Escape)
         {
             e.Handled = ViewModel.DismissTransient();
+        }
+        else if (ClipList.IsKeyboardFocusWithin && ClipList.SelectedItem is ClipItemViewModel row)
+        {
+            e.Handled = RowActions.Handle(e, row);
         }
     }
 

@@ -111,28 +111,28 @@
       <Border Grid.Row="2" BorderThickness="0,1,0,0"
               BorderBrush="{DynamicResource SystemControlTransientBorderBrush}">
         <Grid Margin="12,4" ColumnDefinitions="*,Auto">
-          <Button x:Name="OpenHistoryButton" Classes="row" HorizontalAlignment="Left"
+          <Button x:Name="OpenHistoryButton" Classes="row" Focusable="True" HorizontalAlignment="Left"
                   ToolTip.Tip="{l:Tr Key=Panel_OpenFullHistory}"
                   AutomationProperties.Name="{l:Tr Key=Panel_OpenFullHistory}"
                   Command="{Binding OpenHistoryCommand}">
             <controls:AppIcon Kind="Clipboard" />
           </Button>
           <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
-            <Button x:Name="SelectButton" Classes="row"
+            <Button x:Name="SelectButton" Classes="row" Focusable="True"
                     ToolTip.Tip="{l:Tr Key=Selection_Select}"
                     AutomationProperties.Name="{l:Tr Key=Selection_Select}"
                     Command="{Binding ToggleSelectionCommand}"
                     IsVisible="{Binding ShowSelectButton}">
               <controls:AppIcon Kind="Checkmark" />
             </Button>
-            <Button x:Name="CancelSelectButton" Classes="row"
+            <Button x:Name="CancelSelectButton" Classes="row" Focusable="True"
                     ToolTip.Tip="{l:Tr Key=Common_Cancel}"
                     AutomationProperties.Name="{l:Tr Key=Common_Cancel}"
                     Command="{Binding ToggleSelectionCommand}"
                     IsVisible="{Binding IsSelecting}">
               <controls:AppIcon Kind="Dismiss" />
             </Button>
-            <Button x:Name="CopySelectionButton" Classes="row"
+            <Button x:Name="CopySelectionButton" Classes="row" Focusable="True"
                     ToolTip.Tip="{l:Tr Key=Selection_Copy}"
                     AutomationProperties.Name="{l:Tr Key=Selection_Copy}"
                     Command="{Binding CopySelectedCommand}"
@@ -140,7 +140,7 @@
                     IsVisible="{Binding IsSelecting}">
               <controls:AppIcon Kind="Copy" />
             </Button>
-            <Button x:Name="ClearAllButton" Classes="row"
+            <Button x:Name="ClearAllButton" Classes="row" Focusable="True"
                     ToolTip.Tip="{l:Tr Key=Panel_ClearAll}"
                     AutomationProperties.Name="{l:Tr Key=Panel_ClearAll}"
                     Command="{Binding RequestClearCommand}"

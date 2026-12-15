@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Copyloft.Desktop.Controls;
+using Copyloft.Presentation.Features.ClipboardPanel;
 using NSubstitute;
 using SkiaSharp;
 
@@ -53,6 +54,78 @@ public sealed class FlyoutListTests
         Assert.True(await dialog.WaitAsync(TimeSpan.FromSeconds(5)));
         _ = kit.PasteBack.DidNotReceiveWithAnyArgs().IntoAsync(default);
         Assert.True(kit.Window.IsOpen);
+    });
+
+    [Fact]
+    public Task Delete_removes_the_keyboard_row() => Ui.Run(() =>
+    {
+        var kit = OpenWith("first", "second");
+        kit.ViewModel.MoveSelection(1);
+        var selected = kit.ViewModel.SelectedItem!;
+
+        Press(kit, Key.Delete);
+
+        Assert.DoesNotContain(selected, kit.ViewModel.Items);
+        Assert.True(kit.ViewModel.HasPendingDelete);
+    });
+
+    [Fact]
+    public Task Delete_inside_search_text_edits_it() => Ui.Run(() =>
+    {
+        var kit = OpenWith("ab");
+        kit.Window.KeyTextInput("ab");
+        Dispatcher.UIThread.RunJobs();
+        kit.Window.FindControl<TextBox>("SearchBox")!.CaretIndex = 0;
+
+        Press(kit, Key.Delete);
+
+        Assert.False(kit.ViewModel.HasPendingDelete);
+    });
+
+    [Fact]
+    public Task Ctrl_P_pins_the_keyboard_row() => Ui.Run(async () =>
+    {
+        var kit = OpenWith("first");
+        kit.ViewModel.MoveSelection(1);
+        var selected = kit.ViewModel.SelectedItem!;
+
+        Press(kit, Key.P, RawInputModifiers.Control);
+
+        await kit.Repository.Received().SetPinnedAsync(selected.Id, true, Arg.Any<CancellationToken>(), Arg.Any<IReadOnlyCollection<long>?>());
+    });
+
+    [Fact]
+    public Task Shift_F10_opens_the_category_menu() => Ui.Run(() =>
+    {
+        var kit = OpenWith("first");
+        kit.ViewModel.MoveSelection(1);
+        ClipItemViewModel? asked = null;
+        kit.ViewModel.CategoryMenuRequested += item => asked = item;
+
+        Press(kit, Key.F10, RawInputModifiers.Shift);
+
+        Assert.NotNull(asked);
+        Assert.Same(kit.ViewModel.SelectedItem, asked);
+    });
+
+    [Fact]
+    public Task Rows_offer_a_context_menu() => Ui.Run(() =>
+    {
+        var kit = OpenWith("first");
+        var row = kit.Window.FindControl<ListBox>("ClipList")!.ContainerFromIndex(0)!;
+
+        Assert.Equal(3, Assert.IsType<ContextMenu>(row.ContextMenu).Items.Count);
+    });
+
+    [Theory]
+    [InlineData("OpenHistoryButton")]
+    [InlineData("SelectButton")]
+    [InlineData("ClearAllButton")]
+    public Task Footer_buttons_take_focus(string name) => Ui.Run(() =>
+    {
+        var kit = OpenWith("first");
+
+        Assert.True(kit.Window.FindControl<Button>(name)!.Focusable);
     });
 
     [Fact]
